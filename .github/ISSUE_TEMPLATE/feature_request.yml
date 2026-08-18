@@ -1,0 +1,56 @@
+name: Feature request
+description: Propose something new
+labels: ["type:feature", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read `docs/vision.md` first, particularly the non-goals table.
+        A request that contradicts a stated non-goal will be closed with a link to the reasoning —
+        that is the non-goals table working, not hostility.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What can you not do today? Describe the problem without naming a solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: When this happens
+      description: A concrete situation where you hit it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you have in mind
+      description: Optional. The problem matters more than the proposal.
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Which phase do you think this belongs to?
+      description: See ROADMAP.md. A guess is fine.
+      options:
+        - "1 — Core preview"
+        - "2 — Editing and split view"
+        - "3 — Native shell"
+        - "4 — Default handler"
+        - "5 — Reading features"
+        - "6 — Distribution"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: non-goals
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have read the non-goals in docs/vision.md and this does not contradict one
+          required: true

@@ -1,0 +1,70 @@
+name: Bug report
+description: Something behaves incorrectly
+labels: ["type:bug", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: check whether the behaviour is already covered by a spec in `docs/specs/`.
+        If the spec says it should work this way, this is a feature request instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The observed behaviour. Facts, not interpretation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: If a spec defines the expected behaviour, link it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: document
+    attributes:
+      label: Minimal document that reproduces it
+      description: The smallest Markdown that triggers the bug. This is the single most useful thing you can provide.
+      render: markdown
+
+  - type: dropdown
+    id: target
+    attributes:
+      label: Where
+      options:
+        - Web build
+        - Desktop — Linux
+        - Desktop — Windows
+        - Desktop — macOS
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or OS version
+      placeholder: "Firefox 142 on Ubuntu 26.04"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: markdown-lens version
+    validations:
+      required: true

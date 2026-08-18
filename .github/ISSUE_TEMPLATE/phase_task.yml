@@ -1,0 +1,51 @@
+name: Phase task
+description: A unit of work inside a roadmap phase (maintainers)
+labels: ["type:task"]
+body:
+  - type: input
+    id: phase
+    attributes:
+      label: Phase
+      placeholder: "1 — Core preview"
+    validations:
+      required: true
+
+  - type: input
+    id: spec
+    attributes:
+      label: Spec
+      placeholder: "docs/specs/SPEC-001-open-and-render-document.md, or n/a"
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: In user-observable terms, not implementation terms.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable statements. If it cannot become a test, it is not a criterion.
+      value: |
+        - [ ] Given ..., when ..., then ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Out of scope
+      description: What must not change as part of this task.
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Blocked by
+      description: Issues that must land first.
