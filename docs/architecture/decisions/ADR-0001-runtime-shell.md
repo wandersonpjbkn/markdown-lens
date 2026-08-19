@@ -63,7 +63,7 @@ Until then:
 
 **Tie-break:** if the weighted result is within 5%, choose Tauri, on the grounds that the smaller footprint is closer to the product's stated purpose.
 
-The spike result becomes ADR-0007, which supersedes this record.
+The spike result becomes a new ADR, which supersedes this record. (The number is assigned when it is written; 0007 was taken by an unrelated Phase 1 decision.)
 
 ## Alternatives considered
 

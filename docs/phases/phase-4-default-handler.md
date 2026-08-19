@@ -15,7 +15,7 @@ This is the requirement that justified building a native application at all. Eve
 - **Windows:** file-type registration under the installer, with `.md` and `.markdown` extensions.
 - **macOS:** `CFBundleDocumentTypes` in the application bundle, declaring the handled UTI.
 
-The chosen shell provides tooling for all three; the exact mechanism is filled in after ADR-0007.
+The chosen shell provides tooling for all three; the exact mechanism is filled in once the shell ADR lands.
 
 ### Launch handling
 - **Cold start:** the file path arrives as a launch argument; open it directly in preview with no intermediate window.

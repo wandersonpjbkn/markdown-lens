@@ -61,14 +61,14 @@ Scope: CodeMirror 6 editor with Markdown syntax support; three view modes (previ
 
 **Size:** L · **Detail:** [`docs/phases/phase-3-native-shell.md`](docs/phases/phase-3-native-shell.md)
 
-**This phase begins with the [ADR-0001](docs/architecture/decisions/ADR-0001-runtime-shell.md) spike. Implementation does not start until the spike concludes and ADR-0007 is written.**
+**This phase begins with the [ADR-0001](docs/architecture/decisions/ADR-0001-runtime-shell.md) spike. Implementation does not start until the spike concludes and its ADR is written.**
 
 Scope: the five-day comparative spike; native adapters for every port; native window chrome and application menu; recent-documents list; the build matrix for Linux, Windows, and macOS.
 
 **Exit criteria**
 
 - [ ] The spike is complete, measured on all three operating systems, and written up in `docs/spikes/`.
-- [ ] ADR-0007 records the choice and supersedes ADR-0001.
+- [ ] A new ADR records the choice and supersedes ADR-0001.
 - [ ] The application builds and runs on Ubuntu, Windows, and macOS.
 - [ ] Every port has a native adapter passing the contract suite.
 - [ ] `domain/`, `application/`, and `ui/` are unchanged by this phase, save for new injection wiring. **This is the phase that proves the architecture; if these layers had to change, that is a finding worth recording.**

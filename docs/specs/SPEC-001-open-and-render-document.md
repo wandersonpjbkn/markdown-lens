@@ -1,6 +1,6 @@
 # SPEC-001: Open and render a document
 
-- **Status:** Draft
+- **Status:** Approved
 - **Phase:** 1
 - **Issue:** TBD
 - **Author:** Wanderson P. J.
@@ -44,7 +44,7 @@ Three ways in, all leading to the same rendered result:
 - CommonMark plus GFM: tables, task lists, strikethrough, autolinks.
 - Fenced code blocks are syntax-highlighted for the curated language set; unknown languages render as plain monospace, never as an error.
 - YAML front matter is parsed and **not** rendered as document content. Display of front matter is Phase 5.
-- Relative image paths: **see the open question below.**
+- Relative image paths cannot resolve in the web build (there is no directory context). They render as an inline placeholder showing the unresolved path and the alt text — see *Decisions* below.
 - External links open in a new context and carry `rel="noopener noreferrer"`.
 - All output passes sanitisation ([ADR-0003](../architecture/decisions/ADR-0003-markdown-pipeline.md)).
 
@@ -83,15 +83,46 @@ Editing (Phase 2), saving (Phase 2), search and outline (Phase 5), front matter 
 - The 500 ms budget covers first rendered paint, not full syntax highlighting of every block.
 - Reference hardware for budget measurement must be defined before the first measurement is recorded, and stated in the CI configuration.
 
+## Decisions
+
+The three questions this spec opened were resolved on 2026-08-18, before implementation began.
+
+### D-1 — Relative image paths render as a placeholder
+
+`![alt](./diagram.png)` cannot resolve in the web build: the browser gives the application a file, not a directory, so there is no base to resolve against.
+
+**Decision.** A relative image renders as an inline placeholder showing the unresolved path and the alt text, with a short line explaining that the image is not available in this context.
+
+**Why not hide it.** Hiding is silent content loss — the reader cannot tell whether the author included an image at all. A visible placeholder tells the truth about what happened. **Why not the browser's broken-image icon.** It reports a failure, not a reason, and looks like a bug in the application.
+
+Resolving these paths for real requires a directory context. That arrives in Phase 3 with the native adapters, and is revisited there — not worked around now with a `DirectoryPort` the web build cannot honestly implement.
+
+### D-2 — Curated set of 20 highlighting languages
+
+Registered explicitly, not the full `highlight.js` bundle:
+
+`javascript`, `typescript`, `jsx`, `tsx`, `python`, `java`, `csharp`, `go`, `rust`, `php`, `ruby`, `sql`, `bash`, `json`, `yaml`, `xml` (covers HTML), `css`, `scss`, `markdown`, `dockerfile`, `diff`, `plaintext`.
+
+An unrecognised language renders as unhighlighted monospace, never as an error.
+
+**Why not lazy-load per language.** It would make highlighting asynchronous, which breaks the pipeline's purity — the property that makes it testable in Node and identical on every platform ([ADR-0003](../architecture/decisions/ADR-0003-markdown-pipeline.md)). That is too high a price for a bundle saving that the curated set already achieves. Revisit only if the set grows past roughly 30 languages.
+
+Adding a language is a configuration change in `domain/rendering/highlight-languages.ts`, not code.
+
+### D-3 — The large-file threshold is measured, not chosen
+
+The earlier draft proposed 5 MB. That was a guess, and [CLAUDE.md §7](../../CLAUDE.md#7-the-uncertainty-protocol) exists to stop guesses from becoming constants.
+
+**Decision.** `scripts/measure-render.mjs` renders generated documents across a size range and reports render time. The threshold is the size at which rendering exceeds the 500 ms budget on the reference machine, rounded down to a round number. Until that measurement exists, the constant carries an `UNVERIFIED` marker.
+
+The measured value and the machine it was measured on are recorded in `docs/measurements/render-performance.md`.
+
 ## Open questions
 
-| Question | Owner | Needed by |
-|---|---|---|
-| Relative image paths: in the web build there is no directory context, so `![](./diagram.png)` cannot resolve. Show a placeholder with the unresolved path, hide the image, or show a broken-image indicator? | Author | Before implementation |
-| Which languages ship in the default highlighting set? Affects the bundle budget directly. | Author | Before implementation |
-| Is 5 MB the right threshold for the large-file warning, or should it be derived from a measurement? | Author | Before implementation |
+None. All three were resolved above; see D-1 through D-3.
 
 ## Unverified claims
 
 - The 500 ms first-paint budget is a target set before any measurement exists. It is a goal, not a prediction. If Phase 1 shows it unreachable for a defensible reason, it is revised in an ADR rather than quietly abandoned.
 - The 150 ms threshold for showing a loading indicator is drawn from common interface guidance, not from testing with this application. Worth confirming once there is something to test.
+- The large-file threshold (D-3) is unresolved until `scripts/measure-render.mjs` has run on a defined reference machine. The constant carries an `UNVERIFIED` marker until then.

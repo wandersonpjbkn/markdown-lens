@@ -1,0 +1,292 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderMarkdown — snapshots over the fixture corpus > commonmark/basic.md renders consistently 1`] = `
+"<h1>Heading level one</h1>
+<p>A paragraph with <strong>bold</strong>, <em>italic</em>, <code>inline code</code>, and a <a href="https://example.com" target="_blank" rel="noopener noreferrer">link</a>.</p>
+<h2>Heading level two</h2>
+<ul>
+<li>First item</li>
+<li>Second item
+<ul>
+<li>Nested item</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>Ordered one</li>
+<li>Ordered two</li>
+</ol>
+<blockquote>
+<p>A block quote.
+Spanning two lines.</p>
+</blockquote>
+<hr>
+<pre><code>indented code block
+</code></pre>
+<p>Final paragraph.</p>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/bom.md renders consistently 1`] = `
+"<h1>Document with a byte order mark</h1>
+<p>Body text.</p>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/broken-front-matter.md renders consistently 1`] = `
+"<h1>Still renders</h1>
+<p>The document is readable even with broken metadata.</p>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/deep-nesting.md renders consistently 1`] = `
+"<h1>Deep nesting</h1>
+<ul>
+<li>level 0
+<ul>
+<li>level 1
+<ul>
+<li>level 2
+<ul>
+<li>level 3
+<ul>
+<li>level 4
+<ul>
+<li>level 5
+<ul>
+<li>level 6
+<ul>
+<li>level 7
+<ul>
+<li>level 8
+<ul>
+<li>level 9
+<ul>
+<li>level 10
+<ul>
+<li>level 11
+<ul>
+<li>level 12
+<ul>
+<li>level 13
+<ul>
+<li>level 14
+<ul>
+<li>level 15
+<ul>
+<li>level 16
+<ul>
+<li>level 17
+<ul>
+<li>level 18
+<ul>
+<li>level 19
+<ul>
+<li>level 20
+<ul>
+<li>level 21
+<ul>
+<li>level 22
+<ul>
+<li>level 23
+<ul>
+<li>level 24
+<ul>
+<li>level 25
+<ul>
+<li>level 26
+<ul>
+<li>level 27
+<ul>
+<li>level 28
+<ul>
+<li>level 29
+<ul>
+<li>level 30
+<ul>
+<li>level 31
+<ul>
+<li>level 32
+<ul>
+<li>level 33
+<ul>
+<li>level 34
+<ul>
+<li>level 35
+<ul>
+<li>level 36
+<ul>
+<li>level 37
+<ul>
+<li>level 38
+<ul>
+<li>level 39</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/empty.md renders consistently 1`] = `""`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/front-matter.md renders consistently 1`] = `
+"<h1>Body starts here</h1>
+<p>The front matter must not appear above.</p>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/mixed-line-endings.md renders consistently 1`] = `
+"<h1>Mixed line endings</h1>
+<p>A paragraph.
+Second line.</p>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/no-trailing-newline.md renders consistently 1`] = `"<p>No trailing newline</p>"`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > edge/relative-images.md renders consistently 1`] = `
+"<h1>Images</h1>
+<p><span class="ml-unresolved-image" role="img" aria-label="A diagram"><span class="ml-unresolved-image__path">./diagram.png</span><span class="ml-unresolved-image__note">Image not available here — A diagram</span></span></p>
+<p><span class="ml-unresolved-image" role="img" aria-label="No alt"><span class="ml-unresolved-image__path">../assets/x.svg</span><span class="ml-unresolved-image__note">Image not available here — No alt</span></span></p>
+<p><img src="https://example.com/remote.png" alt="Remote"></p>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > gfm/code-blocks.md renders consistently 1`] = `
+"<h1>Code blocks</h1>
+<pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">greet</span>(<span class="hljs-params"><span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">return</span> <span class="hljs-string">\`Hello, <span class="hljs-subst">\${name}</span>\`</span>;
+}
+</code></pre>
+<pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">greet</span>(<span class="hljs-params">name: <span class="hljs-built_in">str</span></span>) -> <span class="hljs-built_in">str</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f"Hello, <span class="hljs-subst">{name}</span>"</span>
+</code></pre>
+<pre><code class="hljs language-klingon">Qapla'
+</code></pre>
+<pre><code>no language at all
+</code></pre>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > gfm/features.md renders consistently 1`] = `
+"<h1>GFM features</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Language</th><th align="center">Typed</th><th align="right">Year</th></tr></thead><tbody><tr><td>TypeScript</td><td align="center">yes</td><td align="right">2012</td></tr><tr><td>Python</td><td align="center">no</td><td align="right">1991</td></tr></tbody></table>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Completed task</li>
+<li class="task-list-item"><input type="checkbox" disabled> Pending task</li>
+</ul>
+<p><del>Struck through</del></p>
+<p>Autolink: <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a></p>
+<p>Footnote reference<sup><a href="#user-content-fn-1" id="user-content-user-content-fnref-1" data-footnote-ref="" aria-describedby="user-content-footnote-label">1</a></sup></p>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="user-content-footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-user-content-fn-1">
+<p>The footnote text. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>"
+`;
+
+exports[`renderMarkdown — snapshots over the fixture corpus > preserve/inline-html.md renders consistently 1`] = `
+"<h1>Formatting that must survive</h1>
+<details>
+<summary>Click to expand</summary>
+<p>Hidden content with a <a href="https://example.com" target="_blank" rel="noopener noreferrer">link</a>.</p>
+</details>
+<p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy.</p>
+<p>Water is H<sub>2</sub>O and the equation is E=mc<sup>2</sup>.</p>
+<p>First line<br>second line.</p>
+<div align="center">Centred block</div>
+<p>Inline <code>npm ci</code> in a sentence.</p>
+<p><em>emphasis</em> and <strong>strong</strong> via HTML.</p>
+<blockquote>An HTML block quote.</blockquote>
+<ul><li>HTML list item</li></ul>"
+`;

@@ -12,6 +12,7 @@ An ADR captures a decision that binds future work, together with the reasoning a
 | [ADR-0004](ADR-0004-ports-and-adapters.md) | Hexagonal architecture with ports and adapters | Accepted | 2026-08-18 |
 | [ADR-0005](ADR-0005-styling-strategy.md) | Styling: SCSS with design tokens, mobile-first | Accepted | 2026-08-18 |
 | [ADR-0006](ADR-0006-web-file-access-degradation.md) | Web file access and its degradation path | Accepted | 2026-08-18 |
+| [ADR-0007](ADR-0007-raw-html-in-markdown.md) | Parse raw HTML rather than discard it | Accepted | 2026-08-18 |
 
 ## Statuses
 

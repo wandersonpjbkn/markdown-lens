@@ -17,7 +17,7 @@ This is the project's primary security concern. Everything else follows from it.
 | Privilege escalation | Injected content reaching a native API | Ports expose only what the application needs; the shell's own security configuration is hardened in Phase 3 |
 | Clickjacking of external links | `target="_blank"` without `rel` | `rel="noopener noreferrer"` on every external link |
 | Path traversal | Crafted relative paths in links or images | Path resolution confined to the file-system adapter, constrained to the opened document's directory |
-| Denial of service | Pathological documents: deep nesting, enormous tables | Size and depth limits with an explicit warning; never a silent freeze |
+| Denial of service | Pathological documents: deep nesting, enormous tables | `assessRenderCost` warns before rendering above measured thresholds; never a silent freeze. See [RISK-008](../governance/risks.md) — this threat was measured and confirmed in Phase 1, not merely anticipated. |
 | Supply chain | A compromised dependency | Every dependency requires an ADR; lockfile committed; automated advisory scanning |
 
 ### Out of scope
@@ -51,7 +51,7 @@ Remote images and stylesheets can act as tracking beacons: opening a document si
 
 ### 4. Native shell hardening (Phase 3)
 
-Filled in once ADR-0007 selects the shell. The principles are shell-independent:
+Filled in once the shell ADR selects the shell. The principles are shell-independent:
 
 - The web layer gets the minimum privilege that works.
 - No general-purpose bridge that exposes arbitrary native calls to page context.

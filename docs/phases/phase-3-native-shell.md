@@ -17,7 +17,7 @@ Deliverables:
 1. A minimal shell in **each** framework that opens a `.md` passed as a launch argument and renders it with the Phase 1 core.
 2. Measurements on Ubuntu, Windows 11, and macOS: rendering fidelity against a Chromium reference, cold start, installed size, resident memory.
 3. A written comparison in `docs/spikes/2026-XX-shell-comparison.md`, including the numbers that contradicted expectations. **Especially those.**
-4. **ADR-0007**, recording the choice and superseding ADR-0001.
+4. **A new ADR**, recording the choice and superseding ADR-0001.
 
 If the result is within 5%, the tie-break in ADR-0001 applies. It is written down precisely so the decision is not made by whoever is more tired.
 
@@ -37,7 +37,7 @@ File association (Phase 4), signing and auto-update (Phase 6), and any new user-
 ## Exit criteria
 
 - [ ] The spike is complete and written up.
-- [ ] ADR-0007 supersedes ADR-0001.
+- [ ] A new ADR supersedes ADR-0001.
 - [ ] The application builds and runs on Ubuntu, Windows, and macOS.
 - [ ] All native adapters pass the contract suites.
 - [ ] `domain/`, `application/`, and `ui/` are unchanged except for injection wiring. **Any change to these layers is recorded as an architecture finding, not silently absorbed** — this criterion is the architecture's own test.

@@ -1,0 +1,32 @@
+{
+  "extends": ["stylelint-config-standard-scss", "stylelint-config-recommended-vue/scss"],
+  "rules": {
+    "color-no-hex": [true, {
+      "message": "Use a semantic design token, not a colour literal (ADR-0005)."
+    }],
+    "declaration-property-value-disallowed-list": {
+      "/^(margin|padding|gap|top|right|bottom|left|border-radius|font-size)/": ["/^-?[0-9.]+(px|rem|em)$/"]
+    },
+    "media-feature-name-disallowed-list": ["max-width", "max-height"],
+    "declaration-no-important": true,
+    "scss/at-rule-no-unknown": true,
+    "selector-class-pattern": "^(ml-|markdown-body|hljs)?[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+    "custom-property-pattern": "^ml-[a-z0-9]+(-[a-z0-9]+)*$",
+    "no-descending-specificity": null
+  },
+  "overrides": [
+    {
+      "files": ["src/ui/styles/tokens/*.scss", "src/ui/styles/_breakpoints.scss"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": ["src/ui/styles/markdown-body.scss"],
+      "rules": {
+        "selector-class-pattern": null
+      }
+    }
+  ]
+}
