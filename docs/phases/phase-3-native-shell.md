@@ -46,16 +46,16 @@ File association (Phase 4), signing and auto-update (Phase 6), and any new user-
 
 ## Risks
 
-| Risk | Mitigation |
-|---|---|
-| `RISK-001` — rendering diverges on Linux | The entire spike exists to measure this before committing |
-| The chosen shell needs a capability no port models | Add the port, write the ADR; do not reach around the boundary |
-| Platform-specific bugs consume the phase | Time-box per platform; ship for two and record the third as a known gap rather than blocking everything |
+| Risk                                               | Mitigation                                                                                              |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `RISK-001` — rendering diverges on Linux           | The entire spike exists to measure this before committing                                               |
+| The chosen shell needs a capability no port models | Add the port, write the ADR; do not reach around the boundary                                           |
+| Platform-specific bugs consume the phase           | Time-box per platform; ship for two and record the third as a known gap rather than blocking everything |
 
 ## Open questions
 
-*Most Phase 3 detail cannot be written until the spike concludes. That is expected, and is the cost of the deferral, accepted knowingly in ADR-0001.*
+_Most Phase 3 detail cannot be written until the spike concludes. That is expected, and is the cost of the deferral, accepted knowingly in ADR-0001._
 
 ## Retrospective
 
-*Written when the phase closes.*
+_Written when the phase closes._

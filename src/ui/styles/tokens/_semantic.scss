@@ -1,0 +1,64 @@
+// Tier 2 — semantic. What components actually use. A theme rebinds this file
+// and nothing else (ADR-0005).
+:root {
+  --ml-color-surface: var(--ml-color-neutral-0);
+  --ml-color-surface-sunken: var(--ml-color-neutral-50);
+  --ml-color-surface-raised: var(--ml-color-neutral-0);
+  --ml-color-surface-inset: var(--ml-color-neutral-100);
+
+  --ml-color-text-primary: var(--ml-color-neutral-900);
+  --ml-color-text-secondary: var(--ml-color-neutral-600);
+  --ml-color-text-muted: var(--ml-color-neutral-500);
+  --ml-color-text-on-accent: var(--ml-color-neutral-0);
+
+  --ml-color-border: var(--ml-color-neutral-200);
+  --ml-color-border-strong: var(--ml-color-neutral-300);
+
+  --ml-color-interactive: var(--ml-color-accent-500);
+  --ml-color-interactive-hover: var(--ml-color-accent-600);
+  --ml-color-focus-ring: var(--ml-color-accent-500);
+
+  --ml-color-danger-surface: var(--ml-color-danger-100);
+  --ml-color-danger-text: var(--ml-color-danger-500);
+  --ml-color-danger-border: var(--ml-color-danger-500);
+
+  --ml-color-warning-surface: var(--ml-color-warning-100);
+  --ml-color-warning-text: var(--ml-color-warning-500);
+  --ml-color-warning-border: var(--ml-color-warning-500);
+
+  --ml-space-gutter: var(--ml-space-4);
+  --ml-space-stack: var(--ml-space-3);
+  --ml-space-inset: var(--ml-space-4);
+
+  --ml-radius-control: var(--ml-radius-sm);
+  --ml-radius-panel: var(--ml-radius-md);
+
+  --ml-font-body: var(--ml-font-sans);
+  --ml-font-code: var(--ml-font-mono);
+}
+
+[data-theme='dark'] {
+  --ml-color-surface: var(--ml-color-neutral-900);
+  --ml-color-surface-sunken: var(--ml-color-neutral-950);
+  --ml-color-surface-raised: var(--ml-color-neutral-800);
+  --ml-color-surface-inset: var(--ml-color-neutral-800);
+
+  --ml-color-text-primary: var(--ml-color-neutral-50);
+  --ml-color-text-secondary: var(--ml-color-neutral-300);
+  --ml-color-text-muted: var(--ml-color-neutral-400);
+
+  --ml-color-border: var(--ml-color-neutral-700);
+  --ml-color-border-strong: var(--ml-color-neutral-600);
+
+  --ml-color-interactive: var(--ml-color-accent-300);
+  --ml-color-interactive-hover: var(--ml-color-accent-500);
+  --ml-color-focus-ring: var(--ml-color-accent-300);
+
+  --ml-color-danger-surface: var(--ml-color-neutral-800);
+  --ml-color-danger-text: var(--ml-color-danger-300);
+  --ml-color-danger-border: var(--ml-color-danger-300);
+
+  --ml-color-warning-surface: var(--ml-color-neutral-800);
+  --ml-color-warning-text: var(--ml-color-warning-300);
+  --ml-color-warning-border: var(--ml-color-warning-300);
+}

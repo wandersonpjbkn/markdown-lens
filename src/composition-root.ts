@@ -1,6 +1,6 @@
 import type { App } from 'vue';
 
-import { FILE_SYSTEM_PORT } from '@/domain/ports/injection-keys';
+import { FILE_SYSTEM_PORT } from '@/ui/injection-keys';
 import { WebFileSystemAdapter } from '@/adapters/web/web-file-system.adapter';
 
 export type RuntimeTarget = 'web' | 'native';

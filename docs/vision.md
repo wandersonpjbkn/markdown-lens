@@ -4,7 +4,7 @@
 
 Markdown has quietly become the exchange format of technical work. Specifications, meeting notes, architecture documents, generated reports, AI assistant output — all of it arrives as `.md`. The format won because it is plain text: portable, diffable, readable without tooling.
 
-And yet the act of *reading* one is disproportionately expensive. The common path on a developer machine is:
+And yet the act of _reading_ one is disproportionately expensive. The common path on a developer machine is:
 
 1. Double-click the file, or find no default handler at all.
 2. A code editor launches and restores a workspace.
@@ -21,7 +21,7 @@ The gap is narrow but real: **there is no lightweight, cross-platform, default-h
 Yes, other Markdown viewers exist. This project is built anyway, for two reasons that are worth stating honestly rather than pretending the space is empty:
 
 1. **Learning.** Reinventing a wheel is how you find out what wheels are made of. The interesting problems here are real: incremental rendering of large documents, OS-level file association across three platforms, scroll synchronisation that survives variable-height content, sanitising untrusted input without destroying legitimate formatting.
-2. **A specific opinion.** Existing tools are either heavyweight editors with a preview mode bolted on, or web pages that cannot be a system default. The specific combination — instant, native default handler, *and* the same core deployed on the web — is not well served.
+2. **A specific opinion.** Existing tools are either heavyweight editors with a preview mode bolted on, or web pages that cannot be a system default. The specific combination — instant, native default handler, _and_ the same core deployed on the web — is not well served.
 
 ## Who it is for
 
@@ -43,14 +43,14 @@ Yes, other Markdown viewers exist. This project is built anyway, for two reasons
 
 Stated so that scope creep must argue against a written position.
 
-| Not this | Why |
-|---|---|
-| An IDE | Project trees, language servers, and terminals are what we are escaping. |
-| A note-taking system | No vault, no backlinks graph, no database. Files, in folders, as the user arranged them. |
-| A WYSIWYG editor | The edit mode edits Markdown source. Round-tripping rich text through Markdown loses information, and the loss is never where you expect. |
-| A collaboration platform | No accounts, no server-side documents, no real-time editing. |
-| A publishing pipeline | Static-site generation is a different product with a different shape. |
-| A universal document viewer | Markdown, and the formats it embeds. Not DOCX, not PDF input, not AsciiDoc. |
+| Not this                    | Why                                                                                                                                       |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| An IDE                      | Project trees, language servers, and terminals are what we are escaping.                                                                  |
+| A note-taking system        | No vault, no backlinks graph, no database. Files, in folders, as the user arranged them.                                                  |
+| A WYSIWYG editor            | The edit mode edits Markdown source. Round-tripping rich text through Markdown loses information, and the loss is never where you expect. |
+| A collaboration platform    | No accounts, no server-side documents, no real-time editing.                                                                              |
+| A publishing pipeline       | Static-site generation is a different product with a different shape.                                                                     |
+| A universal document viewer | Markdown, and the formats it embeds. Not DOCX, not PDF input, not AsciiDoc.                                                               |
 
 ## What success looks like
 

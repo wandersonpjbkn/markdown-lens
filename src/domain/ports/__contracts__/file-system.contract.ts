@@ -8,7 +8,10 @@ export interface ContractHarness {
   /** A freshly constructed adapter. */
   readonly adapter: FileSystemPort;
   /** Puts content where `reference` will find it. */
-  seed(name: string, content: string): Promise<{ reference: ReturnType<typeof createFileReference> }>;
+  seed(
+    name: string,
+    content: string,
+  ): Promise<{ reference: ReturnType<typeof createFileReference> }>;
 }
 
 /**
@@ -69,6 +72,25 @@ export function describeFileSystemContract(
         // The contract says a refused write leaves the previous content intact.
         await expect(harness.adapter.readTextFile(reference)).resolves.toBe('original');
       }
+    });
+
+    it('adopts content handed over directly, decoding it as UTF-8', async () => {
+      const { adapter } = await createHarness();
+      const bytes = new TextEncoder().encode('# Adopted\n\nAcentuação.').buffer;
+
+      const opened = await adapter.adoptContent('adopted.md', bytes);
+
+      expect(opened.reference.name).toBe('adopted.md');
+      expect(opened.content).toBe('# Adopted\n\nAcentuação.');
+    });
+
+    it('strips a byte order mark from adopted content too', async () => {
+      const { adapter } = await createHarness();
+      const bytes = new TextEncoder().encode('\ufeff# Heading').buffer;
+
+      await expect(adapter.adoptContent('bom.md', bytes)).resolves.toMatchObject({
+        content: '# Heading',
+      });
     });
 
     it('returns an unsubscribe that is safe to call twice', async () => {

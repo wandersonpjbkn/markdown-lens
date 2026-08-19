@@ -1,0 +1,38 @@
+@use 'tokens/primitives';
+@use 'tokens/semantic';
+@use 'mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ml-color-surface-sunken);
+  color: var(--ml-color-text-primary);
+  font-family: var(--ml-font-body);
+  font-size: var(--ml-size-text-md);
+  line-height: var(--ml-leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important; /* stylelint-disable-line declaration-no-important */
+    transition-duration: 0.01ms !important; /* stylelint-disable-line declaration-no-important */
+  }
+}

@@ -77,9 +77,8 @@ import type { App } from 'vue';
 import { FILE_SYSTEM_PORT } from '@/domain/ports/injection-keys';
 
 export function installPorts(app: App, runtime: RuntimeTarget): void {
-  const fileSystem = runtime === 'native'
-    ? createNativeFileSystemAdapter()
-    : new WebFileSystemAdapter();
+  const fileSystem =
+    runtime === 'native' ? createNativeFileSystemAdapter() : new WebFileSystemAdapter();
 
   app.provide(FILE_SYSTEM_PORT, fileSystem);
   // ...remaining ports...
@@ -102,7 +101,7 @@ const fileSystem = inject(FILE_SYSTEM_PORT)!;
 import type { InjectionKey } from 'vue';
 
 export const FILE_SYSTEM_PORT: InjectionKey<FileSystemPort> = Symbol('FileSystemPort');
-export const DIALOG_PORT:      InjectionKey<DialogPort>     = Symbol('DialogPort');
+export const DIALOG_PORT: InjectionKey<DialogPort> = Symbol('DialogPort');
 ```
 
 Symbols, not strings: no accidental collision, and the type flows to every `inject` site.
@@ -118,11 +117,21 @@ export function describeFileSystemContract(
   createAdapter: () => Promise<FileSystemPort>,
 ): void {
   describe(`FileSystemPort contract: ${name}`, () => {
-    it('rejects with FileNotFoundError for a missing reference', async () => { /* ... */ });
-    it('round-trips UTF-8 content including multi-byte characters', async () => { /* ... */ });
-    it('strips a leading BOM', async () => { /* ... */ });
-    it('leaves previous content intact when a write fails', async () => { /* ... */ });
-    it('returns an Unsubscribe that is safe to call twice', async () => { /* ... */ });
+    it('rejects with FileNotFoundError for a missing reference', async () => {
+      /* ... */
+    });
+    it('round-trips UTF-8 content including multi-byte characters', async () => {
+      /* ... */
+    });
+    it('strips a leading BOM', async () => {
+      /* ... */
+    });
+    it('leaves previous content intact when a write fails', async () => {
+      /* ... */
+    });
+    it('returns an Unsubscribe that is safe to call twice', async () => {
+      /* ... */
+    });
   });
 }
 ```
@@ -131,7 +140,7 @@ Each adapter's test file calls it:
 
 ```ts
 describeFileSystemContract('in-memory', async () => new InMemoryFileSystemAdapter());
-describeFileSystemContract('web',       async () => new WebFileSystemAdapter());
+describeFileSystemContract('web', async () => new WebFileSystemAdapter());
 ```
 
 This is the enforcement mechanism for Liskov substitutability. Without it, "all adapters behave the same" is a claim in a document; with it, a divergence fails the build.

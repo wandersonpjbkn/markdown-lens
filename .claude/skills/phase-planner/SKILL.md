@@ -90,10 +90,10 @@ Mark the phase complete. Revise later phases with what was learned — including
 
 ## Anti-patterns
 
-| Anti-pattern | Why it hurts |
-|---|---|
-| Starting the next phase while this one has open criteria | Two half-phases, no shipped increment, and no clean point to stop |
-| Silently deferring an exit criterion | The criterion existed for a reason; deleting the reason with it loses the lesson |
-| Skipping the retrospective because the phase went fine | The phases that went fine are where the transferable lessons are |
-| Adding scope mid-phase | That is what the next phase is for; write it down and move on |
-| A retrospective with no negatives | Not honest, and therefore not useful |
+| Anti-pattern                                             | Why it hurts                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Starting the next phase while this one has open criteria | Two half-phases, no shipped increment, and no clean point to stop                |
+| Silently deferring an exit criterion                     | The criterion existed for a reason; deleting the reason with it loses the lesson |
+| Skipping the retrospective because the phase went fine   | The phases that went fine are where the transferable lessons are                 |
+| Adding scope mid-phase                                   | That is what the next phase is for; write it down and move on                    |
+| A retrospective with no negatives                        | Not honest, and therefore not useful                                             |

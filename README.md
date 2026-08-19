@@ -9,7 +9,7 @@
 
 ## The problem
 
-Markdown is how developers — and increasingly, anyone working with an AI assistant — exchange written artifacts: specs, notes, READMEs, generated reports. Yet the default way most of us *read* a `.md` file is to open a full IDE, wait for a workspace to load, and press a preview shortcut.
+Markdown is how developers — and increasingly, anyone working with an AI assistant — exchange written artifacts: specs, notes, READMEs, generated reports. Yet the default way most of us _read_ a `.md` file is to open a full IDE, wait for a workspace to load, and press a preview shortcut.
 
 That is a code editor doing a reader's job. `markdown-lens` does the reader's job.
 
@@ -37,25 +37,25 @@ The runtime shell (Tauri vs. Electron) is a deliberately **open decision**, defe
 
 Start here:
 
-| Document | What it answers |
-|---|---|
-| [`docs/vision.md`](docs/vision.md) | Why this exists and what "done" means |
-| [`ROADMAP.md`](ROADMAP.md) | The six phases and their exit criteria |
-| [`docs/architecture/overview.md`](docs/architecture/overview.md) | How the system is put together |
-| [`docs/architecture/decisions/`](docs/architecture/decisions/) | Every binding technical decision, with its reasoning |
-| [`CLAUDE.md`](CLAUDE.md) | The rules every contributor — human or AI — works under |
-| [`docs/standards/`](docs/standards/) | Code, style, and testing conventions |
+| Document                                                         | What it answers                                         |
+| ---------------------------------------------------------------- | ------------------------------------------------------- |
+| [`docs/vision.md`](docs/vision.md)                               | Why this exists and what "done" means                   |
+| [`ROADMAP.md`](ROADMAP.md)                                       | The six phases and their exit criteria                  |
+| [`docs/architecture/overview.md`](docs/architecture/overview.md) | How the system is put together                          |
+| [`docs/architecture/decisions/`](docs/architecture/decisions/)   | Every binding technical decision, with its reasoning    |
+| [`CLAUDE.md`](CLAUDE.md)                                         | The rules every contributor — human or AI — works under |
+| [`docs/standards/`](docs/standards/)                             | Code, style, and testing conventions                    |
 
 ## Tech stack
 
-| Layer | Choice | Decision record |
-|---|---|---|
-| UI framework | Vue 3 + TypeScript | [ADR-0002](docs/architecture/decisions/ADR-0002-frontend-stack.md) |
-| Build tool | Vite | [ADR-0002](docs/architecture/decisions/ADR-0002-frontend-stack.md) |
-| Styling | SCSS with design tokens | [ADR-0005](docs/architecture/decisions/ADR-0005-styling-strategy.md) |
-| Markdown pipeline | unified / remark / rehype | [ADR-0003](docs/architecture/decisions/ADR-0003-markdown-pipeline.md) |
-| Platform boundary | Hexagonal ports and adapters | [ADR-0004](docs/architecture/decisions/ADR-0004-ports-and-adapters.md) |
-| Desktop shell | **Open — decided in Phase 3** | [ADR-0001](docs/architecture/decisions/ADR-0001-runtime-shell.md) |
+| Layer             | Choice                        | Decision record                                                        |
+| ----------------- | ----------------------------- | ---------------------------------------------------------------------- |
+| UI framework      | Vue 3 + TypeScript            | [ADR-0002](docs/architecture/decisions/ADR-0002-frontend-stack.md)     |
+| Build tool        | Vite                          | [ADR-0002](docs/architecture/decisions/ADR-0002-frontend-stack.md)     |
+| Styling           | SCSS with design tokens       | [ADR-0005](docs/architecture/decisions/ADR-0005-styling-strategy.md)   |
+| Markdown pipeline | unified / remark / rehype     | [ADR-0003](docs/architecture/decisions/ADR-0003-markdown-pipeline.md)  |
+| Platform boundary | Hexagonal ports and adapters  | [ADR-0004](docs/architecture/decisions/ADR-0004-ports-and-adapters.md) |
+| Desktop shell     | **Open — decided in Phase 3** | [ADR-0001](docs/architecture/decisions/ADR-0001-runtime-shell.md)      |
 
 ## Contributing
 

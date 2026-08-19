@@ -76,14 +76,20 @@ export class WebFileSystemAdapter implements FileSystemPort {
     };
   }
 
-  /** Adopts a file the platform handed us directly, by drop or by input element. */
-  async adoptFile(file: File): Promise<OpenedDocument> {
-    return {
-      reference: createFileReference(file.name, `web:${file.name}:${String(file.lastModified)}`, {
-        file,
+  /**
+   * Adopts content the platform handed over: a dropped file or an input element.
+   *
+   * Deferred into a promise rather than declared `async`. Decoding can fail,
+   * and the contract says a failure REJECTS — a synchronous throw from a
+   * promise-returning method would bypass every caller's error handling.
+   */
+  adoptContent(name: string, bytes: ArrayBuffer): Promise<OpenedDocument> {
+    return Promise.resolve().then(() => ({
+      reference: createFileReference(name, `web:${name}:${String(bytes.byteLength)}`, {
+        file: new File([bytes], name, { type: 'text/markdown' }),
       } satisfies WebOrigin),
-      content: await decodeUtf8(file, file.name),
-    };
+      content: decodeUtf8Buffer(bytes, name),
+    }));
   }
 
   async readTextFile(reference: FileReference): Promise<string> {
@@ -131,14 +137,17 @@ function detectFallbackCapability(): FileSystemCapability {
   return canReadFiles ? 'readOnly' : 'unsupported';
 }
 
-async function decodeUtf8(file: Blob, name: string): Promise<string> {
-  const buffer = await file.arrayBuffer();
+function decodeUtf8Buffer(buffer: ArrayBuffer, name: string): string {
   try {
     const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
     return text.startsWith('﻿') ? text.slice(1) : text;
   } catch (cause) {
     throw new UnsupportedEncodingError(name, { cause });
   }
+}
+
+async function decodeUtf8(file: Blob, name: string): Promise<string> {
+  return decodeUtf8Buffer(await file.arrayBuffer(), name);
 }
 
 function isAbortError(cause: unknown): boolean {

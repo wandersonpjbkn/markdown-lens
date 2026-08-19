@@ -8,7 +8,7 @@
 
 ## Context
 
-The situation that forces a decision. Constraints, requirements, and the relevant facts — with sources for anything factual. State what is *not* known as plainly as what is.
+The situation that forces a decision. Constraints, requirements, and the relevant facts — with sources for anything factual. State what is _not_ known as plainly as what is.
 
 ## Decision
 
@@ -21,11 +21,13 @@ Why this option and not the others. Reference the constraints from Context expli
 ## Alternatives considered
 
 ### <Alternative A>
+
 - **Pros:**
 - **Cons:**
 - **Why rejected:**
 
 ### <Alternative B>
+
 - **Pros:**
 - **Cons:**
 - **Why rejected:**
@@ -33,7 +35,9 @@ Why this option and not the others. Reference the constraints from Context expli
 ## Consequences
 
 ### Positive
+
 ### Negative
+
 ### Neutral
 
 ## Compliance

@@ -26,15 +26,21 @@ describe('WebFileSystemAdapter — capability detection (ADR-0006)', () => {
 describe('WebFileSystemAdapter — reading', () => {
   it('adopts a dropped file', async () => {
     const adapter = new WebFileSystemAdapter({});
-    const opened = await adapter.adoptFile(new File(['# Dropped'], 'dropped.md'));
+    const bytes = new TextEncoder().encode('# Dropped').buffer;
+
+    const opened = await adapter.adoptContent('dropped.md', bytes);
+
     expect(opened.content).toBe('# Dropped');
     expect(opened.reference.name).toBe('dropped.md');
   });
 
   it('rejects bytes that are not valid UTF-8 instead of returning replacement characters', async () => {
     const adapter = new WebFileSystemAdapter({});
-    const invalid = new File([new Uint8Array([0xff, 0xfe, 0x00, 0x9c])], 'binary.md');
-    await expect(adapter.adoptFile(invalid)).rejects.toBeInstanceOf(UnsupportedEncodingError);
+    const invalid = new Uint8Array([0xff, 0xfe, 0x00, 0x9c]).buffer;
+
+    await expect(adapter.adoptContent('binary.md', invalid)).rejects.toBeInstanceOf(
+      UnsupportedEncodingError,
+    );
   });
 
   it('treats a dismissed picker as no document, not as an error', async () => {

@@ -28,16 +28,19 @@ Dependencies point inward: `adapters → application → domain`, and `ui → ap
 ## Alternatives considered
 
 ### Direct platform calls, abstracted later
+
 - **Pros:** fastest start; no indirection to explain; nothing speculative.
 - **Cons:** "later" arrives as a rewrite. With ADR-0001 explicitly open, this converts a deferred decision into an implicit one — whichever platform gets called first wins by accident.
 - **Why rejected:** the boundary is not speculative here; it is load-bearing for a decision already on the roadmap.
 
 ### A single `PlatformService` facade
+
 - **Pros:** one interface to inject; less ceremony.
 - **Cons:** a fat interface every adapter must implement in full, forcing "not supported here" stubs — a textbook Interface Segregation violation. Every new capability changes an interface used everywhere.
 - **Why rejected:** it is the shape this decision exists to avoid.
 
 ### Runtime feature detection at call sites
+
 - **Pros:** no interfaces at all; direct.
 - **Cons:** platform knowledge spreads through the whole codebase; every feature becomes untestable without mocking globals; removing a platform means auditing every file.
 - **Why rejected:** it is the failure mode, described as an option.
@@ -45,15 +48,18 @@ Dependencies point inward: `adapters → application → domain`, and `ui → ap
 ## Consequences
 
 ### Positive
+
 - Phase 3 adds native support without touching `domain/`, `application/`, or `ui/`.
 - The application is testable end-to-end with no platform present.
 - Platform differences are visible in one file instead of implicit everywhere.
 
 ### Negative
+
 - Indirection cost is paid immediately: a port, an adapter, an injection key, and a contract suite where a direct call would do. For a small application this is a real burden on new contributors, acknowledged in [`ports-and-adapters.md` §8](../ports-and-adapters.md#8-known-tension-recorded-honestly).
 - Every new platform capability is a multi-file change.
 
 ### Neutral
+
 - Vue's `provide`/`inject` with typed `InjectionKey` symbols serves as the injection mechanism; no DI container is added.
 
 ## Compliance

@@ -9,10 +9,7 @@ export interface MarkdownDocument {
   readonly byteLength: number;
 }
 
-export function createMarkdownDocument(
-  reference: FileReference,
-  source: string,
-): MarkdownDocument {
+export function createMarkdownDocument(reference: FileReference, source: string): MarkdownDocument {
   return Object.freeze({
     reference,
     source,

@@ -32,21 +32,25 @@ Requirements bearing on this decision:
 ## Alternatives considered
 
 ### React + TypeScript + Vite
+
 - **Pros:** largest ecosystem; the widest selection of editor and virtualisation components.
 - **Cons:** styling has no built-in encapsulation story, so an additional convention or library is required; context-based DI is more verbose than typed `provide`/`inject`.
 - **Why rejected:** no decisive advantage for this project's shape, and the team preference is Vue. Recorded so the reason is not mistaken for a technical verdict against React.
 
 ### Svelte 5 + TypeScript + Vite
+
 - **Pros:** smallest runtime overhead, which suits a cold-start-sensitive application.
 - **Cons:** smaller ecosystem for editor components; less familiarity for the current contributor.
 - **Why rejected:** the runtime saving is real but small relative to the Markdown pipeline and syntax highlighting, which dominate the bundle.
 
 ### Angular
+
 - **Pros:** the most rigorous DI container of the candidates; strong architectural conventions.
 - **Cons:** framework weight is disproportionate to a document viewer; heavier bootstrap works directly against the cold-start budget.
 - **Why rejected:** the product's premise is being lighter than the tool it replaces.
 
 ### No framework — plain TypeScript and DOM
+
 - **Pros:** minimum possible bundle; total control.
 - **Cons:** split view, scroll synchronisation, and editor state are exactly the kind of reactive coordination a framework exists to manage; hand-rolling it is where the bugs would live.
 - **Why rejected:** the complexity does not disappear, it just stops being someone else's tested code.
@@ -54,15 +58,18 @@ Requirements bearing on this decision:
 ## Consequences
 
 ### Positive
+
 - Typed DI available without an extra dependency.
 - Scoped styles enforce component-level encapsulation by default.
 - One toolchain (Vite) serves dev server, web build, and native-shell asset build.
 
 ### Negative
+
 - Editor integration in Phase 2 (CodeMirror 6) needs a Vue wrapper — CodeMirror is framework-agnostic, so this is a thin adapter, but it is work that a React project would find pre-built.
 - Vue-specific knowledge is required to contribute to `ui/`. `domain/` and `application/` stay framework-free and need none.
 
 ### Neutral
+
 - Pinia is the state library. State that fits inside a single component stays in the component; a store is not the default answer.
 
 ## Compliance

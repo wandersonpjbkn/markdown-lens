@@ -4,14 +4,14 @@ Everything that governs how markdown-lens is built. Written to be read by someon
 
 ## Start here
 
-| If you want to… | Read |
-|---|---|
-| Understand what this is and why | [`vision.md`](vision.md) |
-| Know what is being built next | [`../ROADMAP.md`](../ROADMAP.md) |
-| Understand the codebase structure | [`architecture/overview.md`](architecture/overview.md) |
-| Know why something was built this way | [`architecture/decisions/`](architecture/decisions/README.md) |
-| Contribute code | [`../CLAUDE.md`](../CLAUDE.md) then [`standards/code-standards.md`](standards/code-standards.md) |
-| Work on this with an AI assistant | [`governance/ai-workflow.md`](governance/ai-workflow.md) |
+| If you want to…                       | Read                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Understand what this is and why       | [`vision.md`](vision.md)                                                                         |
+| Know what is being built next         | [`../ROADMAP.md`](../ROADMAP.md)                                                                 |
+| Understand the codebase structure     | [`architecture/overview.md`](architecture/overview.md)                                           |
+| Know why something was built this way | [`architecture/decisions/`](architecture/decisions/README.md)                                    |
+| Contribute code                       | [`../CLAUDE.md`](../CLAUDE.md) then [`standards/code-standards.md`](standards/code-standards.md) |
+| Work on this with an AI assistant     | [`governance/ai-workflow.md`](governance/ai-workflow.md)                                         |
 
 ## Map
 

@@ -48,8 +48,9 @@ describe('sanitisation — the hostile corpus is neutralised', () => {
 
   // An unsafe scheme appearing as inert body text is harmless; the same scheme
   // inside an attribute is not. Assert on attribute values, not on the string.
-  const attributeValues = [...html.matchAll(/\b(?:href|src|action|formaction|data|cite)\s*=\s*"([^"]*)"/gi)]
-    .map((match) => (match[1] ?? '').toLowerCase());
+  const attributeValues = [
+    ...html.matchAll(/\b(?:href|src|action|formaction|data|cite)\s*=\s*"([^"]*)"/gi),
+  ].map((match) => (match[1] ?? '').toLowerCase());
 
   it.each(['javascript:', 'vbscript:', 'data:text/html', 'file:'])(
     'never emits %s inside a URL attribute',

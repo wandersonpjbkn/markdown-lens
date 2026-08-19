@@ -31,21 +31,25 @@ Converting Markdown to HTML is the product. Everything else is a window around i
 ## Alternatives considered
 
 ### markdown-it
+
 - **Pros:** fast; mature; large plugin ecosystem; used by well-known projects.
 - **Cons:** its plugin model works on the token stream, which is less convenient for the tree-shaped queries the outline and scroll-sync features need; sanitisation is a separate concern bolted on afterwards.
 - **Why rejected:** the tree access and the integrated sanitisation stage are worth more here than the throughput difference, which is irrelevant at document sizes this application targets.
 
 ### marked
+
 - **Pros:** minimal; very fast; tiny bundle.
 - **Cons:** explicitly does not sanitise, and its own documentation directs users to an external sanitiser; extension model is limited to renderer overrides.
 - **Why rejected:** requirements 2, 3, and 5 are all unmet.
 
 ### Write a parser
+
 - **Pros:** total control; educational; in the spirit of the project.
 - **Cons:** CommonMark's specification is large and full of edge cases that exist precisely because they were encountered in real documents. Correctness here is the product; a subtly wrong parser is worse than no product.
-- **Why rejected:** the reinvention this project signed up for is the *viewer*, not the parser. Recorded explicitly so the boundary of "reinvent the wheel" is a decision rather than a drift.
+- **Why rejected:** the reinvention this project signed up for is the _viewer_, not the parser. Recorded explicitly so the boundary of "reinvent the wheel" is a decision rather than a drift.
 
 ### A native (Rust) parser such as pulldown-cmark
+
 - **Pros:** fast; would live in the shell layer.
 - **Cons:** unavailable in the web build, so it would produce two different renderers and two different outputs — violating the "same core everywhere" principle and, worse, coupling the pipeline to the shell that ADR-0001 has not chosen.
 - **Why rejected:** directly contradicts the project's core architectural premise.
@@ -53,15 +57,18 @@ Converting Markdown to HTML is the product. Everything else is a window around i
 ## Consequences
 
 ### Positive
+
 - Extension is additive; the pipeline is closed for modification.
 - Sanitisation is structural rather than advisory.
 - The pipeline is unit-testable with no browser, and a fixture corpus makes any change to rendering visible as an explicit diff.
 
 ### Negative
+
 - The unified ecosystem is many small packages; each addition is a supply-chain decision requiring its own justification.
 - The tree-based approach is more indirect than "call `render(markdown)`" for a contributor meeting it for the first time.
 
 ### Neutral
+
 - Syntax highlighting uses `rehype-highlight`. Language coverage is deliberately limited to a curated set; adding a language is a config change, not code.
 
 ## Compliance

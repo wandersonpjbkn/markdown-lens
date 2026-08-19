@@ -16,6 +16,6 @@ A spike is a **time-boxed investigation that produces a written finding, not shi
 
 ## Planned
 
-| Spike | Question | Phase | Criteria defined in |
-|---|---|---|---|
-| Shell comparison | Tauri or Electron, measured on rendering fidelity, cold start, size, and file-association reliability across three operating systems | 3 | [ADR-0001](../architecture/decisions/ADR-0001-runtime-shell.md) |
+| Spike            | Question                                                                                                                             | Phase | Criteria defined in                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----- | --------------------------------------------------------------- |
+| Shell comparison | Tauri or Electron, measured on rendering fidelity, cold start, size, and file-association reliability across three operating systems | 3     | [ADR-0001](../architecture/decisions/ADR-0001-runtime-shell.md) |

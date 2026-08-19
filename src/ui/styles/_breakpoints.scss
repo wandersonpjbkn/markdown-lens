@@ -1,0 +1,16 @@
+@use 'sass:map';
+
+// Mobile-first only. There are no max-width queries in this codebase, and
+// stylelint fails the build if one appears (ADR-0005).
+$breakpoints: (
+  'sm': 480px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1440px,
+);
+
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}

@@ -24,20 +24,20 @@ function verifyFile() {}
 const documents = [];
 ```
 
-| Kind | Convention | Example |
-|---|---|---|
-| Variable, function | `camelCase` | `parseFrontMatter` |
-| Type, interface, class, component | `PascalCase` | `FileReference` |
-| Module constant | `SCREAMING_SNAKE_CASE` | `DEFAULT_THEME_ID` |
-| Component file | `PascalCase.vue` | `DocumentToolbar.vue` |
-| Other file | `kebab-case.ts` | `file-system.port.ts` |
-| Test file | `<subject>.test.ts` | `render-markdown.test.ts` |
-| Boolean | `is` / `has` / `can` / `should` | `isDirty`, `hasFrontMatter` |
-| Port | `<Domain>Port` | `FileSystemPort` |
-| Adapter | `<Platform><Domain>Adapter` | `WebFileSystemAdapter` |
-| Composable | `use<Thing>` | `useDocumentSession` |
-| Event | past tense, kebab-case | `content-changed` |
-| Error | `<Cause>Error` | `FileNotFoundError` |
+| Kind                              | Convention                      | Example                     |
+| --------------------------------- | ------------------------------- | --------------------------- |
+| Variable, function                | `camelCase`                     | `parseFrontMatter`          |
+| Type, interface, class, component | `PascalCase`                    | `FileReference`             |
+| Module constant                   | `SCREAMING_SNAKE_CASE`          | `DEFAULT_THEME_ID`          |
+| Component file                    | `PascalCase.vue`                | `DocumentToolbar.vue`       |
+| Other file                        | `kebab-case.ts`                 | `file-system.port.ts`       |
+| Test file                         | `<subject>.test.ts`             | `render-markdown.test.ts`   |
+| Boolean                           | `is` / `has` / `can` / `should` | `isDirty`, `hasFrontMatter` |
+| Port                              | `<Domain>Port`                  | `FileSystemPort`            |
+| Adapter                           | `<Platform><Domain>Adapter`     | `WebFileSystemAdapter`      |
+| Composable                        | `use<Thing>`                    | `useDocumentSession`        |
+| Event                             | past tense, kebab-case          | `content-changed`           |
+| Error                             | `<Cause>Error`                  | `FileNotFoundError`         |
 
 Further rules:
 
@@ -99,7 +99,8 @@ In English, short, explaining **why**.
 ```ts
 // WRONG — restates the code
 // Loop through the documents
-for (const document of documents) { }
+for (const document of documents) {
+}
 
 // RIGHT — records a constraint that is not visible in the code
 // The sanitiser must run before highlighting: rehype-highlight trusts

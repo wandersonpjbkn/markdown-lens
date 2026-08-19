@@ -16,7 +16,10 @@ export abstract class DomainError extends Error {
 export class FileNotFoundError extends DomainError {
   readonly code = 'FILE_NOT_FOUND';
 
-  constructor(readonly referenceName: string, options?: { cause?: unknown }) {
+  constructor(
+    readonly referenceName: string,
+    options?: { cause?: unknown },
+  ) {
     super(`No document found at "${referenceName}".`, options);
   }
 }
@@ -25,7 +28,10 @@ export class FileNotFoundError extends DomainError {
 export class PermissionDeniedError extends DomainError {
   readonly code = 'PERMISSION_DENIED';
 
-  constructor(readonly referenceName: string, options?: { cause?: unknown }) {
+  constructor(
+    readonly referenceName: string,
+    options?: { cause?: unknown },
+  ) {
     super(`Access to "${referenceName}" was denied.`, options);
   }
 }
@@ -34,7 +40,10 @@ export class PermissionDeniedError extends DomainError {
 export class UnsupportedEncodingError extends DomainError {
   readonly code = 'UNSUPPORTED_ENCODING';
 
-  constructor(readonly referenceName: string, options?: { cause?: unknown }) {
+  constructor(
+    readonly referenceName: string,
+    options?: { cause?: unknown },
+  ) {
     super(`"${referenceName}" is not a UTF-8 text document.`, options);
   }
 }
@@ -43,7 +52,10 @@ export class UnsupportedEncodingError extends DomainError {
 export class CapabilityUnavailableError extends DomainError {
   readonly code = 'CAPABILITY_UNAVAILABLE';
 
-  constructor(readonly capability: string, options?: { cause?: unknown }) {
+  constructor(
+    readonly capability: string,
+    options?: { cause?: unknown },
+  ) {
     super(`This platform cannot ${capability}.`, options);
   }
 }

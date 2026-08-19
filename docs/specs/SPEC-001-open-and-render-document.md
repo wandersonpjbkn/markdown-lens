@@ -30,34 +30,34 @@ Three ways in, all leading to the same rendered result:
 
 ### States
 
-| State | What the user sees |
-|---|---|
-| Empty | The three entry points, described in one line each. No dead space, no marketing. |
-| Loading | Only if loading exceeds 150 ms; below that a spinner flickers and reads as jank rather than feedback. |
-| Rendered | The document, with the window title set to the file name. |
-| Error — not readable | What failed and what to try. Never a raw exception string. |
-| Error — not text | A clear statement that the file is not a text document; offer to pick another. |
-| Degraded capability | Where the browser cannot retain a file handle, the interface says so plainly ([ADR-0006](../architecture/decisions/ADR-0006-web-file-access-degradation.md)). |
+| State                | What the user sees                                                                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Empty                | The three entry points, described in one line each. No dead space, no marketing.                                                                              |
+| Loading              | Only if loading exceeds 150 ms; below that a spinner flickers and reads as jank rather than feedback.                                                         |
+| Rendered             | The document, with the window title set to the file name.                                                                                                     |
+| Error — not readable | What failed and what to try. Never a raw exception string.                                                                                                    |
+| Error — not text     | A clear statement that the file is not a text document; offer to pick another.                                                                                |
+| Degraded capability  | Where the browser cannot retain a file handle, the interface says so plainly ([ADR-0006](../architecture/decisions/ADR-0006-web-file-access-degradation.md)). |
 
 ### Rendering
 
 - CommonMark plus GFM: tables, task lists, strikethrough, autolinks.
 - Fenced code blocks are syntax-highlighted for the curated language set; unknown languages render as plain monospace, never as an error.
 - YAML front matter is parsed and **not** rendered as document content. Display of front matter is Phase 5.
-- Relative image paths cannot resolve in the web build (there is no directory context). They render as an inline placeholder showing the unresolved path and the alt text — see *Decisions* below.
+- Relative image paths cannot resolve in the web build (there is no directory context). They render as an inline placeholder showing the unresolved path and the alt text — see _Decisions_ below.
 - External links open in a new context and carry `rel="noopener noreferrer"`.
 - All output passes sanitisation ([ADR-0003](../architecture/decisions/ADR-0003-markdown-pipeline.md)).
 
 ### Edge cases
 
-| Case | Behaviour |
-|---|---|
-| Empty file | Renders as an empty document with a quiet note that the file is empty. Not an error. |
-| Very large file (> 5 MB) | Renders. If it exceeds the performance budget, warn before rendering rather than freezing. |
-| File is not UTF-8 | Attempt UTF-8; on failure, state that the encoding is unsupported. Do not render mojibake as though it were fine. |
-| Content is not Markdown (e.g. JSON) | Renders as Markdown — plain text is valid Markdown. No format guessing. |
-| Hostile content | Sanitised. Covered by the security corpus. |
-| Byte-order mark | Stripped before parsing, per the `FileSystemPort` contract. |
+| Case                                | Behaviour                                                                                                         |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Empty file                          | Renders as an empty document with a quiet note that the file is empty. Not an error.                              |
+| Very large file (> 5 MB)            | Renders. If it exceeds the performance budget, warn before rendering rather than freezing.                        |
+| File is not UTF-8                   | Attempt UTF-8; on failure, state that the encoding is unsupported. Do not render mojibake as though it were fine. |
+| Content is not Markdown (e.g. JSON) | Renders as Markdown — plain text is valid Markdown. No format guessing.                                           |
+| Hostile content                     | Sanitised. Covered by the security corpus.                                                                        |
+| Byte-order mark                     | Stripped before parsing, per the `FileSystemPort` contract.                                                       |
 
 ## Acceptance criteria
 

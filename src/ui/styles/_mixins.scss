@@ -1,0 +1,21 @@
+@mixin focus-ring {
+  outline: 2px solid var(--ml-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin reading-column {
+  width: 100%;
+  max-width: var(--ml-measure-comfortable);
+  margin-inline: auto;
+}

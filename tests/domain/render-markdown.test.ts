@@ -12,7 +12,7 @@ function readFixture(relativePath: string): string {
 
 function listFixtures(directory: string): string[] {
   return readdirSync(join(FIXTURES, directory))
-    .filter((name) => name.endsWith('.md'))
+    .filter((name: string) => name.endsWith('.md'))
     .sort();
 }
 
@@ -44,7 +44,9 @@ describe('renderMarkdown — GFM support', () => {
   });
 
   it('renders autolinks', () => {
-    expect(renderMarkdown('See https://example.com now').html).toContain('href="https://example.com"');
+    expect(renderMarkdown('See https://example.com now').html).toContain(
+      'href="https://example.com"',
+    );
   });
 });
 

@@ -1,6 +1,6 @@
 name: Bug report
 description: Something behaves incorrectly
-labels: ["type:bug", "status:triage"]
+labels: ['type:bug', 'status:triage']
 body:
   - type: markdown
     attributes:
@@ -58,7 +58,7 @@ body:
     id: environment
     attributes:
       label: Browser or OS version
-      placeholder: "Firefox 142 on Ubuntu 26.04"
+      placeholder: 'Firefox 142 on Ubuntu 26.04'
     validations:
       required: true
 

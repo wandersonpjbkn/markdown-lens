@@ -1,6 +1,6 @@
 name: Feature request
 description: Propose something new
-labels: ["type:feature", "status:triage"]
+labels: ['type:feature', 'status:triage']
 body:
   - type: markdown
     attributes:
@@ -37,13 +37,13 @@ body:
       label: Which phase do you think this belongs to?
       description: See ROADMAP.md. A guess is fine.
       options:
-        - "1 — Core preview"
-        - "2 — Editing and split view"
-        - "3 — Native shell"
-        - "4 — Default handler"
-        - "5 — Reading features"
-        - "6 — Distribution"
-        - "Not sure"
+        - '1 — Core preview'
+        - '2 — Editing and split view'
+        - '3 — Native shell'
+        - '4 — Default handler'
+        - '5 — Reading features'
+        - '6 — Distribution'
+        - 'Not sure'
     validations:
       required: true
 

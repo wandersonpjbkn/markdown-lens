@@ -1,12 +1,12 @@
 name: Phase task
 description: A unit of work inside a roadmap phase (maintainers)
-labels: ["type:task"]
+labels: ['type:task']
 body:
   - type: input
     id: phase
     attributes:
       label: Phase
-      placeholder: "1 — Core preview"
+      placeholder: '1 — Core preview'
     validations:
       required: true
 
@@ -14,7 +14,7 @@ body:
     id: spec
     attributes:
       label: Spec
-      placeholder: "docs/specs/SPEC-001-open-and-render-document.md, or n/a"
+      placeholder: 'docs/specs/SPEC-001-open-and-render-document.md, or n/a'
     validations:
       required: true
 

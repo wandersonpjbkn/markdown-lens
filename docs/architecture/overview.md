@@ -87,27 +87,27 @@ Extension happens by registering plugins into the slots, never by adding conditi
 
 ## Ports
 
-| Port | Responsibility | Web adapter | Native adapter (Phase 3) |
-|---|---|---|---|
-| `FileSystemPort` | Read, write, watch a document | File System Access API, with a download/upload degradation path where unsupported | Native file APIs from the chosen shell |
-| `DialogPort` | Open/save pickers, confirmations | Browser pickers plus in-app dialogs | Native OS dialogs |
-| `WindowPort` | Title, theme signal, close-intent guard | `document.title`, `prefers-color-scheme` | Native window and menu integration |
-| `ClipboardPort` | Copy rendered or source content | Async Clipboard API | Native clipboard |
-| `PreferencesPort` | Persist user settings | `localStorage` | Config file on disk |
-| `FileAssociationPort` | Receive the path the OS opened (Phase 4) | Not applicable — resolves to a no-op | Shell-specific launch argument and deep-link handling |
+| Port                  | Responsibility                           | Web adapter                                                                       | Native adapter (Phase 3)                              |
+| --------------------- | ---------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `FileSystemPort`      | Read, write, watch a document            | File System Access API, with a download/upload degradation path where unsupported | Native file APIs from the chosen shell                |
+| `DialogPort`          | Open/save pickers, confirmations         | Browser pickers plus in-app dialogs                                               | Native OS dialogs                                     |
+| `WindowPort`          | Title, theme signal, close-intent guard  | `document.title`, `prefers-color-scheme`                                          | Native window and menu integration                    |
+| `ClipboardPort`       | Copy rendered or source content          | Async Clipboard API                                                               | Native clipboard                                      |
+| `PreferencesPort`     | Persist user settings                    | `localStorage`                                                                    | Config file on disk                                   |
+| `FileAssociationPort` | Receive the path the OS opened (Phase 4) | Not applicable — resolves to a no-op                                              | Shell-specific launch argument and deep-link handling |
 
 Ports are kept small and separate on purpose (Interface Segregation): the web adapter must never be forced to stub methods it cannot honestly implement.
 
 ### Contracts are tested, not assumed
 
-Each port ships a contract test suite that every implementation must pass, including the in-memory one. Reading a missing file rejects with `FileNotFoundError` in *every* adapter — no `null` in one and a throw in another. This is how the Liskov guarantee becomes enforceable rather than aspirational.
+Each port ships a contract test suite that every implementation must pass, including the in-memory one. Reading a missing file rejects with `FileNotFoundError` in _every_ adapter — no `null` in one and a throw in another. This is how the Liskov guarantee becomes enforceable rather than aspirational.
 
 ## Deployment targets
 
-| Target | Status | Notes |
-|---|---|---|
-| Web (static hosting) | Phase 1 | Same core, `WebFileSystemAdapter`. Degrades where the File System Access API is unavailable — see [ADR-0006](decisions/ADR-0006-web-file-access-degradation.md). |
-| Desktop: Linux, Windows, macOS | Phase 3+ | Shell chosen by spike; ports mean the core does not change. |
+| Target                         | Status   | Notes                                                                                                                                                            |
+| ------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web (static hosting)           | Phase 1  | Same core, `WebFileSystemAdapter`. Degrades where the File System Access API is unavailable — see [ADR-0006](decisions/ADR-0006-web-file-access-degradation.md). |
+| Desktop: Linux, Windows, macOS | Phase 3+ | Shell chosen by spike; ports mean the core does not change.                                                                                                      |
 
 ## Why the shell decision is cheap to make late
 
@@ -117,7 +117,7 @@ If the core depended on a shell, deferring the choice would be reckless. It does
 - `ui/` speaks to ports through injected dependencies.
 - The native adapters are the only new code Phase 3 requires — roughly one file per port.
 
-The cost of choosing wrongly in Phase 3 is rewriting `adapters/native/`. The cost of choosing wrongly *without* this boundary would be rewriting the application. That difference is the entire justification for the indirection, and it is why the indirection is not premature abstraction here.
+The cost of choosing wrongly in Phase 3 is rewriting `adapters/native/`. The cost of choosing wrongly _without_ this boundary would be rewriting the application. That difference is the entire justification for the indirection, and it is why the indirection is not premature abstraction here.
 
 ## Related documents
 

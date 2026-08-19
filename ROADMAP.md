@@ -103,7 +103,7 @@ Scope, each item independently shippable: in-document search with highlight; a n
 
 **Exit criteria**
 
-- [ ] Every extension enters through a pipeline plugin slot; the renderer is unmodified. *(This is the Open/Closed Principle being tested rather than asserted.)*
+- [ ] Every extension enters through a pipeline plugin slot; the renderer is unmodified. _(This is the Open/Closed Principle being tested rather than asserted.)_
 - [ ] Themes are token bindings only; no component required a style change.
 - [ ] Keyboard navigation reaches every feature.
 - [ ] Accessibility audit passes at WCAG 2.1 AA.
@@ -131,15 +131,15 @@ Scope: code signing and notarisation per platform; `.deb`, `.AppImage`, `.msi`/`
 
 Tracked from the phase in which they become measurable, and enforced in CI thereafter.
 
-| Budget | Target | Enforced from |
-|---|---|---|
-| Cold start to first rendered paint, 50 KB document | < 500 ms | Phase 2 (web), Phase 3 (native) |
-| Keystroke to preview update, 200 KB document | < 100 ms | Phase 2 |
-| Web bundle, gzipped, initial route | < 300 KB | Phase 1 |
-| Installed size, desktop | Set by the ADR-0001 spike | Phase 3 |
-| Accessibility | WCAG 2.1 AA | Phase 5 |
+| Budget                                             | Target                    | Enforced from                   |
+| -------------------------------------------------- | ------------------------- | ------------------------------- |
+| Cold start to first rendered paint, 50 KB document | < 500 ms                  | Phase 2 (web), Phase 3 (native) |
+| Keystroke to preview update, 200 KB document       | < 100 ms                  | Phase 2                         |
+| Web bundle, gzipped, initial route                 | < 300 KB                  | Phase 1                         |
+| Installed size, desktop                            | Set by the ADR-0001 spike | Phase 3                         |
+| Accessibility                                      | WCAG 2.1 AA               | Phase 5                         |
 
-The cold-start and keystroke targets are *goals set now*, before anything is measured. If Phase 2 shows a target is unreachable for a defensible reason, the target is revised in an ADR — not quietly abandoned.
+The cold-start and keystroke targets are _goals set now_, before anything is measured. If Phase 2 shows a target is unreachable for a defensible reason, the target is revised in an ADR — not quietly abandoned.
 
 ## How a phase opens and closes
 

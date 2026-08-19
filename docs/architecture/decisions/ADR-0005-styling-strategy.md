@@ -9,7 +9,7 @@
 
 The application renders long-form documents and must support light and dark themes, user-selectable reading themes (Phase 5), and layouts from a phone-width browser window up to a wide desktop split view. The project's standards forbid duplicating markup and style structures.
 
-Two forces pull in opposite directions: the *chrome* (toolbar, sidebar, dialogs) is component-scoped, while the *rendered document* is a stream of HTML the components never author and cannot attach scoped attributes to.
+Two forces pull in opposite directions: the _chrome_ (toolbar, sidebar, dialogs) is component-scoped, while the _rendered document_ is a stream of HTML the components never author and cannot attach scoped attributes to.
 
 ## Decision
 
@@ -44,21 +44,25 @@ SCSS variables are resolved at build time and cannot be re-bound at runtime. The
 ## Alternatives considered
 
 ### Tailwind CSS
+
 - **Pros:** fast iteration; no naming decisions; consistent spacing by construction.
 - **Cons:** utility classes in templates fight the project's "extract the second occurrence" rule by making duplication invisible; typographic control over rendered Markdown still needs a plugin or hand-written CSS.
 - **Why rejected:** the project's standards are explicitly about extracted, reusable structures.
 
 ### CSS Modules
+
 - **Pros:** scoping without a framework feature; framework-agnostic.
 - **Cons:** Vue SFCs already provide `<style scoped>`; adding modules is a second mechanism for the same job.
 - **Why rejected:** redundant.
 
 ### CSS-in-JS
+
 - **Pros:** dynamic styling in TypeScript; co-location.
 - **Cons:** runtime cost against the cold-start budget; a styling approach that only works inside components, while `.markdown-body` is not inside one.
 - **Why rejected:** cost without a matching benefit here.
 
 ### Plain CSS with custom properties, no preprocessor
+
 - **Pros:** no build step for styles; native nesting now exists.
 - **Cons:** mixins have no native equivalent, and the responsive and theming helpers this project needs are exactly what mixins express well.
 - **Why rejected:** the preprocessor earns its place; native nesting alone does not cover the need.
@@ -66,15 +70,18 @@ SCSS variables are resolved at build time and cannot be re-bound at runtime. The
 ## Consequences
 
 ### Positive
+
 - Theming, including Phase 5 reading themes, is a token-binding change.
 - Mobile-first is mechanically checkable: a `max-width` query is a lint failure.
 - No hardcoded design values anywhere in components.
 
 ### Negative
+
 - Two styling contexts (scoped chrome, unscoped document) must be understood by contributors. Documented in [`scss-and-components.md`](../../standards/scss-and-components.md).
 - The token layer is indirection: changing a colour means editing a token, not a component. That is the point, and it still surprises people.
 
 ### Neutral
+
 - Token names use the `--ml-` prefix to avoid collision with anything injected into the document.
 
 ## Compliance

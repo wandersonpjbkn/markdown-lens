@@ -62,7 +62,7 @@ Consistent vocabulary is not pedantry: it is what lets someone search the codeba
 
 **Document body** — the rendered output area, styled by `.markdown-body`.
 
-**Token** — a design value exposed as a CSS custom property. Tier 1 is a *primitive*; tier 2 is *semantic*.
+**Token** — a design value exposed as a CSS custom property. Tier 1 is a _primitive_; tier 2 is _semantic_.
 
 **Theme** — a set of tier 2 token bindings.
 
@@ -88,13 +88,13 @@ Consistent vocabulary is not pedantry: it is what lets someone search the codeba
 
 ## Words we do not use
 
-| Avoid | Use instead | Why |
-|---|---|---|
-| File (as the domain entity) | Document | "File" is storage; "document" is the thing the user reads |
-| Note | Document | Implies a note-taking product, which is a non-goal |
-| Renderer (for the pipeline) | Pipeline | The renderer displays; the pipeline transforms |
-| Parse (for the whole flow) | Render | Parsing is one stage |
-| Service | Use case, or port | "Service" means everything and therefore nothing |
-| Manager, Helper, Util | A name describing what it does | If you cannot name it, it does too much |
-| Handler (except OS file handler) | A specific verb | Ambiguous |
-| Wrapper, container (for the shell) | Shell | "Container" collides with the presentational/container component distinction |
+| Avoid                              | Use instead                    | Why                                                                          |
+| ---------------------------------- | ------------------------------ | ---------------------------------------------------------------------------- |
+| File (as the domain entity)        | Document                       | "File" is storage; "document" is the thing the user reads                    |
+| Note                               | Document                       | Implies a note-taking product, which is a non-goal                           |
+| Renderer (for the pipeline)        | Pipeline                       | The renderer displays; the pipeline transforms                               |
+| Parse (for the whole flow)         | Render                         | Parsing is one stage                                                         |
+| Service                            | Use case, or port              | "Service" means everything and therefore nothing                             |
+| Manager, Helper, Util              | A name describing what it does | If you cannot name it, it does too much                                      |
+| Handler (except OS file handler)   | A specific verb                | Ambiguous                                                                    |
+| Wrapper, container (for the shell) | Shell                          | "Container" collides with the presentational/container component distinction |

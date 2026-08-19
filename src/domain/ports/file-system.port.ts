@@ -53,6 +53,16 @@ export interface FileSystemPort {
   /** Presents the platform's picker. Resolves to `undefined` if dismissed. */
   openDocument(): Promise<OpenedDocument | undefined>;
 
+  /**
+   * Adopts content the platform handed over directly — a dropped file, an
+   * input element, a launch argument in Phase 3.
+   *
+   * Takes bytes rather than a platform file object so the port stays free of
+   * DOM types. Decoding is the adapter's job, because encoding failures are
+   * platform failures.
+   */
+  adoptContent(name: string, bytes: ArrayBuffer): Promise<OpenedDocument>;
+
   /** Reads a reference obtained earlier. */
   readTextFile(reference: FileReference): Promise<string>;
 

@@ -16,10 +16,10 @@ Not noted for later. Not "when we have three". The second occurrence. Duplicatio
 
 ## 2. Two styling contexts
 
-| Context | Where | Mechanism |
-|---|---|---|
-| **Chrome** — toolbar, sidebar, dialogs, panels | Vue components | `<style scoped lang="scss">` |
-| **Document** — pipeline output | `.markdown-body` | One unscoped stylesheet, `ui/styles/markdown-body.scss` |
+| Context                                        | Where            | Mechanism                                               |
+| ---------------------------------------------- | ---------------- | ------------------------------------------------------- |
+| **Chrome** — toolbar, sidebar, dialogs, panels | Vue components   | `<style scoped lang="scss">`                            |
+| **Document** — pipeline output                 | `.markdown-body` | One unscoped stylesheet, `ui/styles/markdown-body.scss` |
 
 The second is unavoidable: the pipeline emits plain HTML with no scoping attributes. Confining it to a single, clearly named file keeps the exception reviewable. **`.markdown-body` is the only unscoped stylesheet in the project.** A second one is a review rejection.
 
@@ -30,11 +30,11 @@ Two tiers, as CSS custom properties. Components use tier 2 only.
 ```scss
 // ui/styles/tokens/_primitives.scss — tier 1. Never referenced by a component.
 :root {
-  --ml-color-neutral-0:   #ffffff;
+  --ml-color-neutral-0: #ffffff;
   --ml-color-neutral-200: #e4e7ec;
   --ml-color-neutral-600: #5b6472;
   --ml-color-neutral-900: #111318;
-  --ml-color-accent-500:  #4c6ef5;
+  --ml-color-accent-500: #4c6ef5;
 
   --ml-space-1: 0.25rem;
   --ml-space-2: 0.5rem;
@@ -58,20 +58,20 @@ Two tiers, as CSS custom properties. Components use tier 2 only.
 ```scss
 // ui/styles/tokens/_semantic.scss — tier 2. What components use.
 :root {
-  --ml-color-surface:        var(--ml-color-neutral-0);
+  --ml-color-surface: var(--ml-color-neutral-0);
   --ml-color-surface-raised: var(--ml-color-neutral-0);
-  --ml-color-text-primary:   var(--ml-color-neutral-900);
-  --ml-color-text-muted:     var(--ml-color-neutral-600);
-  --ml-color-border:         var(--ml-color-neutral-200);
-  --ml-color-interactive:    var(--ml-color-accent-500);
+  --ml-color-text-primary: var(--ml-color-neutral-900);
+  --ml-color-text-muted: var(--ml-color-neutral-600);
+  --ml-color-border: var(--ml-color-neutral-200);
+  --ml-color-interactive: var(--ml-color-accent-500);
 
-  --ml-space-gutter:  var(--ml-space-4);
-  --ml-space-stack:   var(--ml-space-3);
+  --ml-space-gutter: var(--ml-space-4);
+  --ml-space-stack: var(--ml-space-3);
   --ml-radius-control: var(--ml-radius-sm);
 }
 
 [data-theme='dark'] {
-  --ml-color-surface:      var(--ml-color-neutral-900);
+  --ml-color-surface: var(--ml-color-neutral-900);
   --ml-color-text-primary: var(--ml-color-neutral-0);
   // ...only tier 2 is rebound; tier 1 never changes
 }
@@ -94,16 +94,18 @@ Rules:
   display: grid;
   grid-template-columns: 1fr 1fr;
 
-  @media (max-width: 768px) { grid-template-columns: 1fr; }
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 // RIGHT — mobile-first, overrides flow upward, one direction
 .editor-layout {
   display: grid;
-  grid-template-columns: 1fr;         // stacked: the base case
+  grid-template-columns: 1fr; // stacked: the base case
 
   @include from('md') {
-    grid-template-columns: 1fr 1fr;   // side by side: the enhancement
+    grid-template-columns: 1fr 1fr; // side by side: the enhancement
   }
 }
 ```
@@ -119,7 +121,9 @@ $breakpoints: (
 );
 
 @mixin from($name) {
-  @media (min-width: map.get($breakpoints, $name)) { @content; }
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
 }
 ```
 
@@ -129,13 +133,13 @@ Raw pixel values in a media query are a review rejection.
 
 ### Presentational vs. container
 
-| | Presentational | Container |
-|---|---|---|
-| Receives | Props | Injected ports, route params |
-| Sends | Emitted events | Calls use cases |
-| Knows about files | No | Yes |
-| Testable without mocks | Yes | Needs adapters |
-| Naming | `DocumentToolbar.vue` | `DocumentView.vue` |
+|                        | Presentational        | Container                    |
+| ---------------------- | --------------------- | ---------------------------- |
+| Receives               | Props                 | Injected ports, route params |
+| Sends                  | Emitted events        | Calls use cases              |
+| Knows about files      | No                    | Yes                          |
+| Testable without mocks | Yes                   | Needs adapters               |
+| Naming                 | `DocumentToolbar.vue` | `DocumentView.vue`           |
 
 Most components are presentational. Containers are few, thin, and near the top of the tree.
 

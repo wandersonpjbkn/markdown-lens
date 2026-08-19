@@ -57,14 +57,14 @@ Few, and only for paths where failure is unacceptable:
 
 The most valuable test asset in the project. It lives in `tests/fixtures/` and grows whenever a rendering bug is found.
 
-| Fixture set | Purpose |
-|---|---|
-| `commonmark/` | Baseline conformance |
-| `gfm/` | Tables, task lists, strikethrough, autolinks |
-| `hostile/` | Injection attempts. **Every entry must be neutralised.** |
-| `preserve/` | Legitimate formatting that **must survive** sanitisation — the counterweight to `hostile/`, and the reason the sanitiser cannot simply be made stricter |
-| `large/` | Performance measurement |
-| `edge/` | Empty file, BOM, no trailing newline, mixed line endings, deep nesting |
+| Fixture set   | Purpose                                                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `commonmark/` | Baseline conformance                                                                                                                                    |
+| `gfm/`        | Tables, task lists, strikethrough, autolinks                                                                                                            |
+| `hostile/`    | Injection attempts. **Every entry must be neutralised.**                                                                                                |
+| `preserve/`   | Legitimate formatting that **must survive** sanitisation — the counterweight to `hostile/`, and the reason the sanitiser cannot simply be made stricter |
+| `large/`      | Performance measurement                                                                                                                                 |
+| `edge/`       | Empty file, BOM, no trailing newline, mixed line endings, deep nesting                                                                                  |
 
 Snapshots over this corpus mean any pipeline change appears as an explicit diff in review, rather than as a surprise in production.
 

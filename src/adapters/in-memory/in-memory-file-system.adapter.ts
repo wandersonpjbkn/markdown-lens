@@ -1,8 +1,5 @@
 import { createFileReference, type FileReference } from '@/domain/document/file-reference';
-import {
-  CapabilityUnavailableError,
-  FileNotFoundError,
-} from '@/domain/errors';
+import { CapabilityUnavailableError, FileNotFoundError } from '@/domain/errors';
 import type {
   FileSystemCapability,
   FileSystemPort,
@@ -15,7 +12,9 @@ interface InMemoryOrigin {
 }
 
 function isInMemoryOrigin(value: unknown): value is InMemoryOrigin {
-  return typeof value === 'object' && value !== null && typeof (value as InMemoryOrigin).key === 'string';
+  return (
+    typeof value === 'object' && value !== null && typeof (value as InMemoryOrigin).key === 'string'
+  );
 }
 
 /**
@@ -55,8 +54,29 @@ export class InMemoryFileSystemAdapter implements FileSystemPort {
     if (content === undefined) return Promise.reject(new FileNotFoundError(name));
 
     return Promise.resolve({
-      reference: createFileReference(name, `in-memory:${name}`, { key: name } satisfies InMemoryOrigin),
+      reference: createFileReference(name, `in-memory:${name}`, {
+        key: name,
+      } satisfies InMemoryOrigin),
       content,
+    });
+  }
+
+  /**
+   * Deferred into a promise rather than declared `async`: the contract says a
+   * decoding failure REJECTS, and a synchronous throw from a promise-returning
+   * method would bypass every caller's error handling.
+   */
+  adoptContent(name: string, bytes: ArrayBuffer): Promise<OpenedDocument> {
+    return Promise.resolve().then(() => {
+      const content = stripByteOrderMark(new TextDecoder('utf-8').decode(bytes));
+      this.#files.set(name, content);
+
+      return {
+        reference: createFileReference(name, `in-memory:${name}`, {
+          key: name,
+        } satisfies InMemoryOrigin),
+        content,
+      };
     });
   }
 

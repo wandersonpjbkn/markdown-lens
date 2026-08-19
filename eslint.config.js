@@ -3,6 +3,7 @@ import tseslint from 'typescript-eslint';
 import pluginVue from 'eslint-plugin-vue';
 import vueParser from 'vue-eslint-parser';
 import globals from 'globals';
+import prettier from 'eslint-config-prettier';
 
 /**
  * Platform packages. Only adapters/native and the composition root may name them.
@@ -42,6 +43,12 @@ export default tseslint.config(
       eqeqeq: ['error', 'always'],
       'prefer-const': 'error',
       'no-param-reassign': 'error',
+      // A leading underscore marks a parameter the signature requires but the
+      // implementation does not use — a no-op adapter method, for instance.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
     },
   },
 
@@ -116,11 +123,19 @@ export default tseslint.config(
     },
   },
 
+  // Formatting is Prettier's job. Turning these off keeps the two tools from
+  // disagreeing in review over things neither of them should be arguing about.
+  prettier,
+
   {
-    files: ['scripts/**/*.mjs', '*.config.{ts,js}'],
+    files: ['scripts/**/*.mjs', 'eslint.config.js', 'stylelint.config.js'],
     ...tseslint.configs.disableTypeChecked,
-    languageOptions: { globals: { ...globals.node } },
+    languageOptions: {
+      globals: { ...globals.node },
+      parserOptions: { project: false, projectService: false },
+    },
     rules: {
+      ...tseslint.configs.disableTypeChecked.rules,
       'no-console': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
     },

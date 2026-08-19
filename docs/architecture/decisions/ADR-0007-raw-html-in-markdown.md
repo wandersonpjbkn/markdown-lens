@@ -10,19 +10,19 @@
 
 The pipeline of [ADR-0003](ADR-0003-markdown-pipeline.md) was implemented and smoke-tested on the first day of Phase 1. The test surfaced something the ADR had not anticipated:
 
-**`remark-rehype` does not parse raw HTML into tree nodes.** With `allowDangerousHtml: true` it passes HTML through as opaque `raw` nodes, and `rehype-stringify` — correctly, with its default settings — drops them. The result is that *all* inline and block HTML disappears from the rendered document.
+**`remark-rehype` does not parse raw HTML into tree nodes.** With `allowDangerousHtml: true` it passes HTML through as opaque `raw` nodes, and `rehype-stringify` — correctly, with its default settings — drops them. The result is that _all_ inline and block HTML disappears from the rendered document.
 
 Measured on the smoke corpus:
 
-| Input | Rendered before this decision |
-|---|---|
+| Input                                              | Rendered before this decision                    |
+| -------------------------------------------------- | ------------------------------------------------ |
 | `<details><summary>More</summary>Hidden</details>` | `<p>Hidden</p>` — the disclosure widget vanished |
-| `Press <kbd>Ctrl</kbd>` | `<p>Press Ctrl</p>` |
-| `H<sub>2</sub>O` | `<p>H2O</p>` |
-| `line one<br>line two` | `<p>line oneline two</p>` — words joined |
-| `<div align="center">` | content unwrapped |
+| `Press <kbd>Ctrl</kbd>`                            | `<p>Press Ctrl</p>`                              |
+| `H<sub>2</sub>O`                                   | `<p>H2O</p>`                                     |
+| `line one<br>line two`                             | `<p>line oneline two</p>` — words joined         |
+| `<div align="center">`                             | content unwrapped                                |
 
-This is `RISK-005` (*sanitisation breaks legitimate content*) arriving earlier and by a different route than expected: not the sanitiser being too strict, but raw HTML never reaching the sanitiser at all.
+This is `RISK-005` (_sanitisation breaks legitimate content_) arriving earlier and by a different route than expected: not the sanitiser being too strict, but raw HTML never reaching the sanitiser at all.
 
 It matters because collapsible `<details>` sections, `<kbd>`, `<sub>`/`<sup>`, and `<br>` are ordinary in the README and specification files this product exists to display. A viewer that silently joins two lines into one is not rendering the document; it is rendering a different document.
 
@@ -48,34 +48,37 @@ remark-parse -> remark-gfm -> remark-frontmatter
 - **The schema was already written for this.** [ADR-0003](ADR-0003-markdown-pipeline.md) mandates sanitisation as a tree stage precisely so that malformed HTML cannot be re-parsed differently by the browser. That guarantee only pays off if the HTML is in the tree.
 - **Verified, not assumed.** After the change, the hostile corpus was re-run. Every entry is still neutralised:
 
-| Hostile input | Result |
-|---|---|
-| `<script>alert(1)</script>` | removed |
-| `<img src=x onerror="alert(1)">` | event handler removed |
-| `<svg><script>…</script></svg>` | removed |
-| `<iframe src="https://evil.test">` | removed |
-| `<div onclick="alert(1)">` | handler removed, text kept |
-| `<div style="background:url(javascript:…)">` | style removed |
-| `<form action="…"><button>` | form and button removed |
-| `<a href="data:text/html,…">` | `href` removed |
-| `<object data="…">` | removed |
-| `<meta http-equiv="refresh">` | removed |
+| Hostile input                                | Result                     |
+| -------------------------------------------- | -------------------------- |
+| `<script>alert(1)</script>`                  | removed                    |
+| `<img src=x onerror="alert(1)">`             | event handler removed      |
+| `<svg><script>…</script></svg>`              | removed                    |
+| `<iframe src="https://evil.test">`           | removed                    |
+| `<div onclick="alert(1)">`                   | handler removed, text kept |
+| `<div style="background:url(javascript:…)">` | style removed              |
+| `<form action="…"><button>`                  | form and button removed    |
+| `<a href="data:text/html,…">`                | `href` removed             |
+| `<object data="…">`                          | removed                    |
+| `<meta http-equiv="refresh">`                | removed                    |
 
 And every entry in the `preserve` corpus now survives: `details`, `summary`, `kbd`, `sub`, `sup`, `br`, `align`, inline `code`.
 
 ## Alternatives considered
 
 ### Leave raw HTML dropped
+
 - **Pros:** maximum safety margin; the sanitiser becomes pure defence in depth; no new dependency.
 - **Cons:** breaks common, legitimate documents. `<br>` joining two lines is a silent corruption of the author's text — the worst class of rendering bug, because the reader cannot tell it happened.
 - **Why rejected:** the product's job is to render the document the author wrote. Safety achieved by not rendering is not safety, it is absence.
 
 ### Allow-list a few tags by pre-processing the source with a regular expression
+
 - **Pros:** no new dependency.
 - **Cons:** parsing HTML with regular expressions is the canonical way to build a security hole. It also duplicates, badly, what a real parser already does.
 - **Why rejected:** strictly worse than the dependency it avoids.
 
 ### Render raw HTML unsanitised for "trusted" documents
+
 - **Pros:** perfect fidelity.
 - **Cons:** requires a trust flag, and [`security.md`](../../standards/security.md) already states why that flag would eventually be set by someone who did not read the file.
 - **Why rejected:** contradicts an accepted standard.
@@ -83,16 +86,19 @@ And every entry in the `preserve` corpus now survives: `details`, `summary`, `kb
 ## Consequences
 
 ### Positive
+
 - Documents with common inline HTML render as their authors intended.
 - The sanitisation schema becomes the single, testable control over what HTML is permitted, which is what ADR-0003 intended all along.
 - The `preserve` corpus now has real content to protect, giving `RISK-005` a working counterweight.
 
 ### Negative
+
 - **The attack surface genuinely grows.** Before, no author-supplied HTML reached the tree; now it does, and only the schema stands between it and the reader. This is a real trade, not a free win.
 - One more runtime dependency (`rehype-raw`), and one more stage on the render path.
 - A known cosmetic artefact: a hostile `<input>` outside a form is rewritten into a disabled checkbox by the schema's task-list constraint. It is inert — no form, no submit, no handler — but it is visible. Recorded rather than hidden.
 
 ### Neutral
+
 - No change to the public API of `renderMarkdown`.
 
 ## Compliance

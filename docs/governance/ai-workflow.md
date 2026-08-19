@@ -1,6 +1,6 @@
 # Working with AI assistants
 
-[`CLAUDE.md`](../../CLAUDE.md) states the rules. This document explains the *process* around them: how a task is handed to an assistant, what the assistant must return, and how the result is verified.
+[`CLAUDE.md`](../../CLAUDE.md) states the rules. This document explains the _process_ around them: how a task is handed to an assistant, what the assistant must return, and how the result is verified.
 
 The premise: an AI assistant is a fast, capable contributor with no memory and no shame about being confident. The process compensates for exactly those two properties — the repository supplies the memory, and the review supplies the scepticism.
 
@@ -39,13 +39,17 @@ Every assistant-produced change comes back with a summary containing these secti
 
 ```markdown
 ## What changed
+
 ## Why this approach
-## Assumptions and unverified claims     <- every ASSUMPTION / UNVERIFIED / IMPROVISED marker
-## What I could not do                   <- and why
-## How to verify                         <- exact commands, exact expected output
+
+## Assumptions and unverified claims <- every ASSUMPTION / UNVERIFIED / IMPROVISED marker
+
+## What I could not do <- and why
+
+## How to verify <- exact commands, exact expected output
 ```
 
-An empty "Assumptions" section is a valid answer when the work was fully grounded. An *absent* section is not.
+An empty "Assumptions" section is a valid answer when the work was fully grounded. An _absent_ section is not.
 
 ### Verify — the human checks the claims, not the confidence
 
@@ -63,12 +67,12 @@ The reviewer's job is not to read the diff for style — the linter does that. I
 
 `.claude/skills/` contains task-specific instructions the assistant loads on demand. They exist so that recurring work follows the same shape every time, instead of depending on how the request happened to be phrased.
 
-| Skill | Use it when |
-|---|---|
-| [`adr-writer`](../../.claude/skills/adr-writer/SKILL.md) | A binding technical decision needs recording or superseding |
-| [`spec-writer`](../../.claude/skills/spec-writer/SKILL.md) | A feature needs a specification before implementation |
+| Skill                                                              | Use it when                                                  |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [`adr-writer`](../../.claude/skills/adr-writer/SKILL.md)           | A binding technical decision needs recording or superseding  |
+| [`spec-writer`](../../.claude/skills/spec-writer/SKILL.md)         | A feature needs a specification before implementation        |
 | [`standards-guard`](../../.claude/skills/standards-guard/SKILL.md) | Reviewing a change against `CLAUDE.md` and `docs/standards/` |
-| [`phase-planner`](../../.claude/skills/phase-planner/SKILL.md) | Opening or closing a roadmap phase |
+| [`phase-planner`](../../.claude/skills/phase-planner/SKILL.md)     | Opening or closing a roadmap phase                           |
 
 ---
 
@@ -76,14 +80,14 @@ The reviewer's job is not to read the diff for style — the linter does that. I
 
 Observed failure modes, and what to do instead.
 
-| Anti-pattern | Why it hurts | Instead |
-|---|---|---|
-| "Build the whole editor" | Produces a large plausible diff nobody can review, mixing three phases | One spec, one phase, one PR |
-| Accepting a confident answer about an API | Confidence and correctness are unrelated in generated text | Ask for the source; verify one call |
-| Letting the assistant fix failing tests by changing the tests | Destroys the only signal you had | The test is right until an ADR says otherwise |
-| Re-explaining context every session | The context drifts a little each time, and the code drifts with it | Put it in the repo; point the assistant at the file |
-| Merging a diff with unexplained additions | Scope creep enters as "while I was in there" | Anything outside the stated scope gets removed or split out |
-| Skipping the ADR because the choice seemed obvious | The reasoning is lost; the next contributor re-litigates it | If it sets precedent, it gets an ADR — even a three-line one |
+| Anti-pattern                                                  | Why it hurts                                                           | Instead                                                      |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
+| "Build the whole editor"                                      | Produces a large plausible diff nobody can review, mixing three phases | One spec, one phase, one PR                                  |
+| Accepting a confident answer about an API                     | Confidence and correctness are unrelated in generated text             | Ask for the source; verify one call                          |
+| Letting the assistant fix failing tests by changing the tests | Destroys the only signal you had                                       | The test is right until an ADR says otherwise                |
+| Re-explaining context every session                           | The context drifts a little each time, and the code drifts with it     | Put it in the repo; point the assistant at the file          |
+| Merging a diff with unexplained additions                     | Scope creep enters as "while I was in there"                           | Anything outside the stated scope gets removed or split out  |
+| Skipping the ADR because the choice seemed obvious            | The reasoning is lost; the next contributor re-litigates it            | If it sets precedent, it gets an ADR — even a three-line one |
 
 ---
 

@@ -42,7 +42,7 @@ Risks that could change the project's direction or invalidate a decision. Review
 
 **Impact.** The product loses its reason to exist, and the reading experience degrades to accommodate editing architecture.
 
-**Mitigation.** The non-goals table in [`vision.md`](../vision.md); every feature tied to a phase; a spec required before implementation. The mechanism is that *no* is a written decision, not a mood.
+**Mitigation.** The non-goals table in [`vision.md`](../vision.md); every feature tied to a phase; a spec required before implementation. The mechanism is that _no_ is a written decision, not a mood.
 
 **Trigger to escalate.** Two consecutive phases where editing features outnumber reading features.
 
@@ -122,7 +122,7 @@ Risks that could change the project's direction or invalidate a decision. Review
 
 ## Closed risks
 
-*None yet.*
+_None yet._
 
 ## How to add one
 

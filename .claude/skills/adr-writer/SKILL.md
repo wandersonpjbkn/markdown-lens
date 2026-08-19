@@ -39,11 +39,11 @@ This is where an ADR is won or lost. **Every factual claim needs a source.**
 
 Copy [`TEMPLATE.md`](../../../docs/architecture/decisions/TEMPLATE.md). Notes on the sections that go wrong most often:
 
-**Context** — the forces, not the answer. A reader should feel the tension before reaching the decision. Include what is *not* known.
+**Context** — the forces, not the answer. A reader should feel the tension before reaching the decision. Include what is _not_ known.
 
 **Decision** — one or two sentences, active voice. "We will…" If it needs a paragraph, it is more than one decision.
 
-**Alternatives considered** — **mandatory, minimum two.** Each with pros, cons, and *why rejected*. An ADR with no rejected alternatives records a preference. Steelman each one: if the rejected option has no real pros, you have not understood it, and your reader will notice.
+**Alternatives considered** — **mandatory, minimum two.** Each with pros, cons, and _why rejected_. An ADR with no rejected alternatives records a preference. Steelman each one: if the rejected option has no real pros, you have not understood it, and your reader will notice.
 
 **Consequences** — including the negative ones. An ADR listing only benefits is marketing. The negative section is what a future reader trusts you for.
 

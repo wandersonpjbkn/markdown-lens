@@ -61,7 +61,7 @@ adapters  ->  application  ->  domain
 ```
 
 - `domain/` imports nothing from the project except other `domain/` code. No Vue, no DOM, no file system, no `tauri`, no `window`.
-- `application/` may import `domain/` and port *interfaces*. It must never import a concrete adapter.
+- `application/` may import `domain/` and port _interfaces_. It must never import a concrete adapter.
 - `adapters/` and `ui/` are the only layers allowed to know a platform exists.
 
 A single `import` that points the wrong way is a blocking review comment.
@@ -95,13 +95,13 @@ Never write `if (isTauri)` or `if (isElectron)` outside of the composition root.
 
 Not abstract theory — the concrete form each principle takes in this codebase.
 
-| Principle | What it means in markdown-lens |
-|---|---|
-| **S** — Single responsibility | A component either renders or orchestrates, never both. `MarkdownPreview.vue` renders; the composable that loads the document, tracks dirty state, and handles errors is a separate unit. A file that needs "and" to describe it gets split. |
-| **O** — Open/closed | The Markdown pipeline is extended by registering remark/rehype plugins, never by adding branches to the renderer. Adding Mermaid support must not require editing the renderer's code. |
-| **L** — Liskov substitution | Every `FileSystemPort` implementation honours the same contract, including error behaviour: a missing file rejects with `FileNotFoundError` in *every* adapter, not `null` in one and a throw in another. The port's contract test suite runs against all implementations. |
-| **I** — Interface segregation | Small, purpose-specific ports. `FileSystemPort`, `DialogPort`, `WindowPort`, `ClipboardPort` are separate. There is no `PlatformPort` that forces the web adapter to stub out eight methods it cannot implement. |
-| **D** — Dependency inversion | High-level modules depend on `domain/ports/` interfaces. Adapters depend on those same interfaces. Nothing in `application/` imports a concrete class. Injection happens through Vue's `provide`/`inject` with typed injection keys, wired at the composition root. |
+| Principle                     | What it means in markdown-lens                                                                                                                                                                                                                                             |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **S** — Single responsibility | A component either renders or orchestrates, never both. `MarkdownPreview.vue` renders; the composable that loads the document, tracks dirty state, and handles errors is a separate unit. A file that needs "and" to describe it gets split.                               |
+| **O** — Open/closed           | The Markdown pipeline is extended by registering remark/rehype plugins, never by adding branches to the renderer. Adding Mermaid support must not require editing the renderer's code.                                                                                     |
+| **L** — Liskov substitution   | Every `FileSystemPort` implementation honours the same contract, including error behaviour: a missing file rejects with `FileNotFoundError` in _every_ adapter, not `null` in one and a throw in another. The port's contract test suite runs against all implementations. |
+| **I** — Interface segregation | Small, purpose-specific ports. `FileSystemPort`, `DialogPort`, `WindowPort`, `ClipboardPort` are separate. There is no `PlatformPort` that forces the web adapter to stub out eight methods it cannot implement.                                                           |
+| **D** — Dependency inversion  | High-level modules depend on `domain/ports/` interfaces. Adapters depend on those same interfaces. Nothing in `application/` imports a concrete class. Injection happens through Vue's `provide`/`inject` with typed injection keys, wired at the composition root.        |
 
 ---
 
@@ -129,18 +129,18 @@ function verifyFile() {}
 
 Conventions:
 
-| Kind | Convention | Example |
-|---|---|---|
-| Variables, functions | `camelCase` | `parseFrontMatter` |
-| Types, interfaces, classes, components | `PascalCase` | `FileReference`, `MarkdownPreview` |
-| Constants (module-level, immutable) | `SCREAMING_SNAKE_CASE` | `DEFAULT_THEME_ID` |
-| Files: components | `PascalCase.vue` | `DocumentToolbar.vue` |
-| Files: everything else | `kebab-case.ts` | `file-system.port.ts` |
-| Booleans | `is` / `has` / `can` / `should` prefix | `isDirty`, `hasFrontMatter` |
-| Ports | `<Domain>Port` | `FileSystemPort` |
-| Adapters | `<Platform><Domain>Adapter` | `WebFileSystemAdapter` |
-| Composables | `use<Thing>` | `useDocumentSession` |
-| Events emitted | past tense, kebab | `@content-changed` |
+| Kind                                   | Convention                             | Example                            |
+| -------------------------------------- | -------------------------------------- | ---------------------------------- |
+| Variables, functions                   | `camelCase`                            | `parseFrontMatter`                 |
+| Types, interfaces, classes, components | `PascalCase`                           | `FileReference`, `MarkdownPreview` |
+| Constants (module-level, immutable)    | `SCREAMING_SNAKE_CASE`                 | `DEFAULT_THEME_ID`                 |
+| Files: components                      | `PascalCase.vue`                       | `DocumentToolbar.vue`              |
+| Files: everything else                 | `kebab-case.ts`                        | `file-system.port.ts`              |
+| Booleans                               | `is` / `has` / `can` / `should` prefix | `isDirty`, `hasFrontMatter`        |
+| Ports                                  | `<Domain>Port`                         | `FileSystemPort`                   |
+| Adapters                               | `<Platform><Domain>Adapter`            | `WebFileSystemAdapter`             |
+| Composables                            | `use<Thing>`                           | `useDocumentSession`               |
+| Events emitted                         | past tense, kebab                      | `@content-changed`                 |
 
 Use the terms in [`docs/standards/glossary.md`](docs/standards/glossary.md). If two names could describe the same thing, the glossary decides. If the concept is missing, add it to the glossary in the same PR.
 

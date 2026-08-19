@@ -51,10 +51,8 @@ console.log('| document | KB | median ms | within budget |');
 console.log('|---|---:|---:|:-:|');
 
 const realDocuments = ['CLAUDE.md', 'ROADMAP.md', 'README.md', 'docs/standards/code-standards.md'];
-let concatenated = '';
 for (const path of realDocuments) {
   const source = readFileSync(path, 'utf8');
-  concatenated += `${source}\n\n`;
   console.log(
     `| ${path} | ${kb(Buffer.byteLength(source))} | ${timeRender(source).toFixed(1)} | ${verdict(timeRender(source))} |`,
   );
@@ -91,7 +89,8 @@ console.log('|---:|---:|---:|---:|');
 
 let previous;
 for (const rows of [200, 400, 800, 1600]) {
-  const source = '| column a | column b |\n|---|---|\n' + '| value one | value two |\n'.repeat(rows);
+  const source =
+    '| column a | column b |\n|---|---|\n' + '| value one | value two |\n'.repeat(rows);
   const result = timeRender(source);
   const growth = previous === undefined ? '—' : `${(result / previous).toFixed(1)}x for 2x input`;
   console.log(`| ${rows} | ${kb(Buffer.byteLength(source))} | ${result.toFixed(1)} | ${growth} |`);

@@ -1,0 +1,238 @@
+@use 'mixins' as *;
+
+// The ONLY unscoped stylesheet in the project.
+// The pipeline emits plain HTML with no scoping attributes, so component-scoped
+// styles cannot reach it. Confining that exception to this one file keeps it
+// reviewable (ADR-0005, scss-and-components.md §2).
+.markdown-body {
+  color: var(--ml-color-text-primary);
+  font-size: var(--ml-size-text-md);
+  line-height: var(--ml-leading-loose);
+  word-wrap: break-word;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-top: var(--ml-space-8);
+    margin-bottom: var(--ml-space-4);
+    line-height: var(--ml-leading-tight);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: var(--ml-size-text-2xl);
+    padding-bottom: var(--ml-space-2);
+    border-bottom: 1px solid var(--ml-color-border);
+  }
+
+  h2 {
+    font-size: var(--ml-size-text-xl);
+    padding-bottom: var(--ml-space-2);
+    border-bottom: 1px solid var(--ml-color-border);
+  }
+
+  h3 {
+    font-size: var(--ml-size-text-lg);
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: var(--ml-size-text-md);
+  }
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  table,
+  pre,
+  details {
+    margin-top: 0;
+    margin-bottom: var(--ml-space-4);
+  }
+
+  ul,
+  ol {
+    padding-left: var(--ml-space-6);
+  }
+
+  li + li {
+    margin-top: var(--ml-space-1);
+  }
+
+  a {
+    color: var(--ml-color-interactive);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--ml-color-interactive-hover);
+    }
+  }
+
+  blockquote {
+    padding-left: var(--ml-space-4);
+    border-left: 4px solid var(--ml-color-border-strong);
+    color: var(--ml-color-text-secondary);
+  }
+
+  code {
+    padding: 0.15em 0.35em;
+    border-radius: var(--ml-radius-control);
+    background: var(--ml-color-surface-inset);
+    font-family: var(--ml-font-code);
+    font-size: 0.9em;
+  }
+
+  pre {
+    padding: var(--ml-space-4);
+    overflow-x: auto;
+    border-radius: var(--ml-radius-panel);
+    background: var(--ml-color-surface-inset);
+
+    code {
+      padding: 0;
+      background: none;
+      font-size: var(--ml-size-text-sm);
+    }
+  }
+
+  table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--ml-size-text-sm);
+  }
+
+  th,
+  td {
+    padding: var(--ml-space-2) var(--ml-space-3);
+    border: 1px solid var(--ml-color-border);
+    text-align: left;
+  }
+
+  th {
+    background: var(--ml-color-surface-inset);
+    font-weight: 600;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--ml-radius-control);
+  }
+
+  hr {
+    height: 1px;
+    margin: var(--ml-space-8) 0;
+    border: 0;
+    background: var(--ml-color-border);
+  }
+
+  kbd {
+    padding: 0.15em 0.4em;
+    border: 1px solid var(--ml-color-border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--ml-radius-control);
+    background: var(--ml-color-surface-raised);
+    font-family: var(--ml-font-code);
+    font-size: var(--ml-size-text-xs);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .task-list-item {
+    list-style: none;
+  }
+
+  .contains-task-list {
+    padding-left: var(--ml-space-4);
+  }
+
+  // Placeholder for an image whose relative path cannot resolve (SPEC-001 D-1).
+  .ml-unresolved-image {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--ml-space-1);
+    padding: var(--ml-space-3) var(--ml-space-4);
+    border: 1px dashed var(--ml-color-border-strong);
+    border-radius: var(--ml-radius-panel);
+    background: var(--ml-color-surface-inset);
+    color: var(--ml-color-text-secondary);
+  }
+
+  .ml-unresolved-image__path {
+    font-family: var(--ml-font-code);
+    font-size: var(--ml-size-text-sm);
+    color: var(--ml-color-text-primary);
+  }
+
+  .ml-unresolved-image__note {
+    font-size: var(--ml-size-text-xs);
+  }
+
+  // Syntax highlighting. Mapped onto tokens so themes carry through.
+  .hljs-comment,
+  .hljs-quote {
+    color: var(--ml-color-text-muted);
+    font-style: italic;
+  }
+
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-literal,
+  .hljs-doctag {
+    color: var(--ml-color-interactive);
+  }
+
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-addition {
+    color: var(--ml-color-warning-text);
+  }
+
+  .hljs-number,
+  .hljs-symbol,
+  .hljs-attr,
+  .hljs-variable,
+  .hljs-template-variable {
+    color: var(--ml-color-danger-text);
+  }
+
+  .hljs-title,
+  .hljs-section,
+  .hljs-name,
+  .hljs-type {
+    color: var(--ml-color-text-primary);
+    font-weight: 600;
+  }
+
+  .hljs-deletion {
+    color: var(--ml-color-danger-text);
+  }
+
+  .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .hljs-strong {
+    font-weight: 700;
+  }
+}
